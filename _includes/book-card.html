@@ -1,0 +1,41 @@
+{% assign book = include.book %}
+{% assign anchor = book.anchor | default: book.slug %}
+{% assign has_buy = false %}
+{% for edition in book.editions %}
+  {% if edition.url %}{% assign has_buy = true %}{% endif %}
+{% endfor %}
+<article class="book-card card-{{ book.card }}">
+  <a class="cover-frame" href="/books/{{ book.slug }}/" aria-label="{{ book.title }}">
+    {% if book.cover %}
+      <img src="{{ book.cover }}" width="{{ book.cover_width | default: 800 }}" height="{{ book.cover_height | default: 800 }}" alt="" {% unless include.eager %}loading="lazy"{% endunless %}>
+    {% else %}
+      {% comment %}TODO: {{ book.title }} needs a cover file. Put the path in cover: in _data/books.yml. Do not invent art.{% endcomment %}
+      <div class="cover-soon {{ book.placeholder_class }}"><span>Cover coming soon</span><strong>{{ book.title }}</strong></div>
+    {% endif %}
+  </a>
+  {% if book.badge %}
+    <div class="kicker-row"><span class="chip {{ book.badge_class }}">{{ book.badge }}</span></div>
+  {% endif %}
+  {% if include.heading == "h2" %}
+    <h2><a href="/books/{{ book.slug }}/">{{ book.title }}</a></h2>
+  {% else %}
+    <h3><a href="/books/{{ book.slug }}/">{{ book.title }}</a></h3>
+  {% endif %}
+  <p class="meta">{{ book.format }}{% for edition in book.editions %}{% if edition.price %} · {{ edition.format }} {{ edition.price }}{% endif %}{% endfor %}{% if book.isbn %} · ISBN {{ book.isbn }}{% endif %}</p>
+  <p>{{ book.card_blurb }}</p>
+  <div class="card-actions">
+    {% if has_buy %}
+      {% for edition in book.editions %}
+        {% if edition.url %}
+          <a class="btn {% if include.compact %}btn-small{% endif %} {% if forloop.index > 1 %}btn-secondary{% endif %}" href="{{ edition.url }}" target="_blank" rel="noopener noreferrer">{% if edition.price %}{{ edition.format }} · {{ edition.price }}{% else %}Buy on {{ edition.store | default: "Amazon" }}{% endif %}<span class="sr-only"> (opens in a new tab)</span></a>
+        {% endif %}
+      {% endfor %}
+      {% if include.details %}
+        <a class="btn btn-secondary {% if include.compact %}btn-small{% endif %}" href="/books/{{ book.slug }}/">Details</a>
+      {% endif %}
+    {% else %}
+      {% comment %}TODO: {{ book.title }} has no buy link. Add a real url under editions in _data/books.yml. Do not invent one.{% endcomment %}
+      <a class="btn btn-secondary {% if include.compact %}btn-small{% endif %}" href="/books/{{ book.slug }}/">Book page</a>
+    {% endif %}
+  </div>
+</article>

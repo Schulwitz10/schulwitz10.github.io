@@ -1,0 +1,22 @@
+# GitHub Pages builds this site with Jekyll.
+# Books and coloring pages are edited in _data/, not in the HTML.
+title: Mighty Mike Tales
+url: https://www.mightymiketales.com
+markdown: kramdown
+collections:
+  books:
+    output: true
+    permalink: /books/:name/
+defaults:
+  - scope:
+      path: ""
+      type: books
+    values:
+      layout: book
+exclude:
+  - README.md
+  - ADDING-BOOKS.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules

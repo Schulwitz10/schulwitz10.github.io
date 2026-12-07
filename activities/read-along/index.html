@@ -1,0 +1,122 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Read-along Ideas | Mighty Mike Tales</title>
+  <meta name="description" content="Printable read-along prompts for Little Brother, Birdie Birdie in the Sky, and Rocco’s Spooky Adventure.">
+  <link rel="canonical" href="https://www.mightymiketales.com/activities/read-along/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mighty Mike Tales">
+  <meta property="og:title" content="Read-along Ideas | Mighty Mike Tales">
+  <meta property="og:description" content="Printable read-along prompts for Little Brother, Birdie Birdie in the Sky, and Rocco’s Spooky Adventure.">
+  <meta property="og:url" content="https://www.mightymiketales.com/activities/read-along/">
+  <meta property="og:image" content="https://www.mightymiketales.com/assets/og.jpg">
+  <meta property="og:image:alt" content="Mighty Mike Tales, children’s books by Michael Schulwitz Jr.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Read-along Ideas | Mighty Mike Tales">
+  <meta name="twitter:description" content="Printable read-along prompts for Little Brother, Birdie Birdie in the Sky, and Rocco’s Spooky Adventure.">
+  <meta name="twitter:image" content="https://www.mightymiketales.com/assets/og.jpg">
+  <meta name="theme-color" content="#fff8ee">
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <p class="print-only">Mighty Mike Tales · mightymiketales.com</p>
+  <header class="site-header">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/brand-mark.png" width="88" height="88" alt="">
+        <span>Mighty Mike <em>Tales</em></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="bars" aria-hidden="true"></span>
+        <span class="nav-toggle-text">Menu</span>
+      </button>
+      
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="/">Home</a></li><li><a href="/books/">Books</a></li><li><a href="/activities/" aria-current="page">Activities</a></li><li><a href="/stories/">Stories</a></li><li><a href="/about/">About</a></li><li><a href="/visits/">School Visits</a></li>
+      </ul>
+      <a class="btn btn-small" href="/books/">Shop books</a>
+    </nav>
+    </div>
+  </header>
+  
+  <main id="main" class="page">
+    <div class="wrap wrap-narrow">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/activities/">Activities</a></li><li aria-current="page">Read-along</li></ol></nav>
+      <p class="eyebrow">Printable</p>
+      <h1>Read-along ideas</h1>
+      <p class="lede">Short prompts for home, a classroom, or a library. They follow what each published book is about. Use the button to print this page.</p>
+      <p class="no-print"><button class="btn btn-secondary" type="button" data-print>Print this page</button></p>
+
+      {% for book in site.data.books %}
+      {% assign anchor = book.anchor | default: book.slug %}
+      <section class="readalong" id="{{ anchor }}">
+        <h2>{{ book.title }}</h2>
+        {% if book.read_along %}
+          <p>{{ book.read_along.intro }}</p>
+          {% if book.read_along.before %}
+            <h3>Before</h3>
+            <ul>{% for item in book.read_along.before %}<li>{{ item }}</li>{% endfor %}</ul>
+          {% endif %}
+          {% if book.read_along.during %}
+            <h3>While you read</h3>
+            <ul>{% for item in book.read_along.during %}<li>{{ item }}</li>{% endfor %}</ul>
+          {% endif %}
+          {% if book.read_along.after %}
+            <h3>After</h3>
+            <ul>{% for item in book.read_along.after %}<li>{{ item }}</li>{% endfor %}</ul>
+          {% endif %}
+        {% else %}
+          <div class="placeholder">
+            <h3>Read-along coming soon</h3>
+            <p>This sheet needs a real description of the book before questions are written.</p>
+            {% comment %}TODO: {{ book.title }} read-along once a blurb exists. Add it under read_along in _data/books.yml.{% endcomment %}
+          </div>
+        {% endif %}
+      </section>
+      {% endfor %}
+    </div>
+  </main>
+
+  
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p><strong>Mighty Mike Tales</strong></p>
+        <p>Children’s books by Michael Schulwitz Jr.</p>
+        <p><a href="/#newsletter">Join the Adventure Club</a></p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/books/">Books</a></li>
+          <li><a href="/activities/">Activities</a></li>
+          <li><a href="/stories/">Free stories</a></li>
+          <li><a href="/about/">About the author</a></li>
+          <li><a href="/visits/">School visits</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Elsewhere</h2>
+        <ul>
+          <li><a href="https://www.facebook.com/profile.php?id=61576012108925" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.etsy.com/shop/MightyMikeTales" target="_blank" rel="noopener noreferrer">Etsy shop<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.dadsforchrist.org/" target="_blank" rel="noopener noreferrer">Dads for Christ<span class="sr-only"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="wrap legal">© 2026 Michael Schulwitz Jr. · Mighty Mike Tales</p>
+  </footer>
+  <script src="/js/site.js" defer></script>
+</body>
+</html>
