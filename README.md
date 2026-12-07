@@ -1,10 +1,19 @@
-# Michael Schulwitz Jr. – Children's Author Website
+# Mighty Mike Tales
 
-Welcome to the official website repo for Michael Schulwitz Jr., author of heartfelt and adventurous children's books.
+Static website for [mightymiketales.com](https://www.mightymiketales.com), the children’s author site of Michael Schulwitz Jr.
 
-📚 Featured Titles:
-- **Little Brother** – A funny read-aloud picture book about life with a giggly, messy little brother.
-- **Rocco’s Spooky Adventure** – A brave raccoon explores the woods and finds friendship in a spooky cabin.
-- **Birdie Birdie in the Sky** – A silly rhyming tale of a little girl and her plump yellow bird friend.
+GitHub Pages serves this repository at the domain in `CNAME` (`www.mightymiketales.com`). The apex domain and `schulwitz10.github.io` redirect there.
 
-This site is hosted using GitHub Pages at:
+## Pages
+
+- `/` Home
+- `/books/` Catalog, with a page for each book
+- `/activities/` Coloring pages and printables
+- `/activities/read-along/` Read-along prompts
+- `/stories/` Free short stories
+- `/about/` About the author
+- `/visits/` School visits and contact
+
+Old addresses (`books.html`, `coloring.html`, `contact.html`, `stories.html`, `blog.html`, `signup.html`, and the original story filenames) redirect to the new pages.
+
+Buy links, ISBNs, and prices are only shown when they are already known. Missing covers and store links are marked in the HTML with `TODO` comments.

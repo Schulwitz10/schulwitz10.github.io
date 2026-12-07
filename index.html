@@ -1,459 +1,313 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Michael Schulwitz Jr. | Mighty Mike Tales</title>
-
-  <link rel="icon" type="image/png" href="Icon.png">
-  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      font-family: 'Comic Neue', cursive;
-      color: #222;
-      background:
-        linear-gradient(rgba(8, 12, 28, 0.45), rgba(8, 12, 28, 0.65)),
-        url('Background.png');
-      background-size: cover;
-      background-position: center top;
-      background-attachment: fixed;
-      overflow-x: hidden;
-    }
-
-    nav {
-      background: rgba(25, 25, 25, 0.96);
-      position: fixed;
-      top: 0;
-      width: 100%;
-      z-index: 1000;
-      padding: 16px;
-      text-align: center;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.45);
-      border-bottom: 3px solid #A4E10A;
-    }
-
-    nav a {
-      color: #A4E10A;
-      text-decoration: none;
-      margin: 0 16px;
-      font-size: 1.15rem;
-      font-weight: bold;
-    }
-
-    nav a:hover {
-      color: white;
-    }
-
-    header {
-      background-image: url('Main Banner 1.png');
-      background-size: contain;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-color: #2e2e2e;
-      height: 700px;
-      margin-top: 58px;
-      border-bottom: 5px solid #A4E10A;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.65);
-    }
-
-    .quick-buttons {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 20px;
-      padding: 35px 20px 5px;
-    }
-
-    .button {
-      background: linear-gradient(to bottom, #36aaff, #17659e);
-      color: white;
-      padding: 14px 26px;
-      border-radius: 16px;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 1.1rem;
-      display: inline-block;
-      transition: 0.25s ease;
-      box-shadow: 0 7px 16px rgba(0,0,0,0.35);
-      border: 2px solid rgba(255,255,255,0.35);
-    }
-
-    .button:hover {
-      transform: translateY(-4px) scale(1.04);
-      background: linear-gradient(to bottom, #5fc0ff, #227dbd);
-    }
-
-    .green {
-      background: linear-gradient(to bottom, #c6ff2b, #79b800);
-      color: #222;
-    }
-
-    .green:hover {
-      background: linear-gradient(to bottom, #d9ff61, #91d000);
-    }
-
-    section {
-      max-width: 1150px;
-      margin: 60px auto;
-      padding: 20px;
-    }
-
-    .section-title {
-      text-align: center;
-      font-size: 2.9rem;
-      color: #ffd95a;
-      text-shadow: 3px 3px 8px rgba(0,0,0,0.75);
-      margin-bottom: 35px;
-    }
-
-    .storybook-card,
-    .book-card,
-    .quest-card,
-    .about-card {
-      background:
-        linear-gradient(rgba(255, 247, 224, 0.92), rgba(255, 235, 190, 0.92));
-      backdrop-filter: blur(5px);
-      border-radius: 30px;
-      color: #222;
-      box-shadow:
-        0 16px 35px rgba(0,0,0,0.55),
-        inset 0 0 30px rgba(255, 218, 120, 0.35);
-      border: 5px solid #d9b45f;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .storybook-card::before,
-    .book-card::before,
-    .quest-card::before,
-    .about-card::before {
-      content: "✦";
-      position: absolute;
-      top: 14px;
-      right: 22px;
-      color: #d39b24;
-      font-size: 1.8rem;
-      opacity: 0.7;
-    }
-
-    .storybook-card {
-      padding: 42px;
-      text-align: center;
-    }
-
-    .storybook-card p {
-      font-size: 1.28rem;
-      line-height: 1.8;
-      max-width: 900px;
-      margin: auto;
-    }
-
-    .book-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 36px;
-    }
-
-    .book-card {
-      padding: 32px;
-      text-align: center;
-      transition: 0.3s ease;
-    }
-
-    .book-card:hover,
-    .quest-card:hover {
-      transform: translateY(-8px);
-    }
-
-    .book-card img {
-      max-width: 265px;
-      border-radius: 18px;
-      box-shadow: 0 10px 22px rgba(0,0,0,0.35);
-      border: 3px solid rgba(255,255,255,0.65);
-    }
-
-    .book-card h3,
-    .quest-card h3 {
-      font-size: 1.75rem;
-      color: #1f618d;
-      margin-bottom: 10px;
-    }
-
-    .book-card p,
-    .quest-card p,
-    .about-card p {
-      font-size: 1.16rem;
-      line-height: 1.65;
-    }
-
-    .book-card.new-release {
-      grid-column: 1 / -1;
-      border-color: #A4E10A;
-    }
-
-    .book-card.new-release img {
-      max-width: 320px;
-      display: block;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .book-card.new-release p {
-      max-width: 720px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .new-badge {
-      display: block;
-      width: fit-content;
-      background: linear-gradient(to bottom, #c6ff2b, #79b800);
-      color: #222;
-      font-weight: bold;
-      border-radius: 999px;
-      padding: 6px 14px;
-      margin: 0 auto 14px;
-      font-size: 0.95rem;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    }
-
-    .quest-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 26px;
-    }
-
-    .quest-card {
-      padding: 30px;
-      text-align: center;
-      transition: 0.3s ease;
-    }
-
-    .about-card {
-      padding: 38px;
-      text-align: center;
-    }
-
-    .about-card img {
-      max-width: 235px;
-      border-radius: 20px;
-      box-shadow: 0 10px 22px rgba(0,0,0,0.35);
-      border: 3px solid rgba(255,255,255,0.65);
-    }
-
-    .about-card p {
-      max-width: 900px;
-      margin: 25px auto;
-    }
-
-    .newsletter {
-      background:
-        linear-gradient(rgba(22, 24, 39, 0.94), rgba(40, 25, 70, 0.94));
-      color: white;
-      border-radius: 30px;
-      padding: 45px;
-      text-align: center;
-      box-shadow: 0 16px 35px rgba(0,0,0,0.55);
-      border: 5px solid #d9b45f;
-    }
-
-    .newsletter h2 {
-      color: #ffd95a;
-      font-size: 2.5rem;
-      margin-top: 0;
-      text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
-    }
-
-    .newsletter p {
-      font-size: 1.18rem;
-    }
-
-    form {
-      display: grid;
-      gap: 14px;
-      max-width: 530px;
-      margin: 26px auto;
-    }
-
-    input {
-      padding: 15px;
-      border-radius: 12px;
-      border: 2px solid #d9b45f;
-      font-size: 1rem;
-    }
-
-    footer {
-      background: rgba(25, 25, 25, 0.96);
-      color: white;
-      text-align: center;
-      padding: 32px;
-      margin-top: 70px;
-      border-top: 4px solid #A4E10A;
-    }
-
-    @media (max-width: 850px) {
-      nav a {
-        display: inline-block;
-        margin: 7px;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mighty Mike Tales | Children’s Books by Michael Schulwitz Jr.</title>
+  <meta name="description" content="Picture books by Michael Schulwitz Jr. Shop Little Brother, Birdie Birdie in the Sky, and Rocco’s Spooky Adventure, and print free activities for home or the classroom.">
+  <link rel="canonical" href="https://www.mightymiketales.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mighty Mike Tales">
+  <meta property="og:title" content="Mighty Mike Tales | Children’s Books by Michael Schulwitz Jr.">
+  <meta property="og:description" content="Picture books by Michael Schulwitz Jr. Shop Little Brother, Birdie Birdie in the Sky, and Rocco’s Spooky Adventure, and print free activities for home or the classroom.">
+  <meta property="og:url" content="https://www.mightymiketales.com/">
+  <meta property="og:image" content="https://www.mightymiketales.com/assets/og.jpg">
+  <meta property="og:image:alt" content="Mighty Mike Tales, children’s books by Michael Schulwitz Jr.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mighty Mike Tales | Children’s Books by Michael Schulwitz Jr.">
+  <meta name="twitter:description" content="Picture books by Michael Schulwitz Jr. Shop Little Brother, Birdie Birdie in the Sky, and Rocco’s Spooky Adventure, and print free activities for home or the classroom.">
+  <meta name="twitter:image" content="https://www.mightymiketales.com/assets/og.jpg">
+  <meta name="theme-color" content="#f6f0e6">
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,680&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "Mighty Mike Tales",
+      "url": "https://www.mightymiketales.com/",
+      "description": "Children\u2019s books and free activities by Michael Schulwitz Jr.",
+      "publisher": {
+        "@id": "https://www.mightymiketales.com/#author"
       }
-
-      header {
-        height: 300px;
-        margin-top: 95px;
-      }
-
-      .book-grid,
-      .quest-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .section-title {
-        font-size: 2.15rem;
-      }
-
-      .storybook-card,
-      .book-card,
-      .quest-card,
-      .about-card,
-      .newsletter {
-        padding: 26px;
-      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.mightymiketales.com/#author",
+      "name": "Michael Schulwitz Jr.",
+      "alternateName": "Mighty Mike Tales",
+      "jobTitle": "Children's author",
+      "url": "https://www.mightymiketales.com/about/",
+      "homeLocation": {
+        "@type": "AdministrativeArea",
+        "name": "Michigan"
+      },
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=61576012108925",
+        "https://www.etsy.com/shop/MightyMikeTales"
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "Books by Michael Schulwitz Jr.",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Little Brother",
+          "url": "https://www.mightymiketales.com/books/little-brother/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Birdie Birdie in the Sky",
+          "url": "https://www.mightymiketales.com/books/birdie-birdie-in-the-sky/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Rocco\u2019s Spooky Adventure",
+          "url": "https://www.mightymiketales.com/books/roccos-spooky-adventure/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Reach One!",
+          "url": "https://www.mightymiketales.com/books/reach-one/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "I Love Every Version of You",
+          "url": "https://www.mightymiketales.com/books/i-love-every-version-of-you/"
+        }
+      ]
     }
-  </style>
+  ]
+}
+  </script>
 </head>
-
 <body>
-
-  <body>
-
-   <nav>
-    <div class="nav-container">
-      <a href="index.html" class="nav-btn"> Home</a>
-      <a href="books.html" class="nav-btn"> Books</a>
-      <a href="index.html#about" class="nav-btn"> About Me</a>
-      <a href="stories.html" class="nav-btn"> Stories</a>
-      <a href="coloring.html" class="nav-btn"> Printables</a>
-      <a href="blog.html" class="nav-btn"> Blog</a>
-      <a href="contact.html" class="nav-btn"> Contact</a>
-         </div>
-  </nav>
-
-  <header id="home"></header>
-
-  <div class="quick-buttons">
-    <a href="#books" class="button green"> Explore My Books</a>
-    <a href="coloring.html" class="button"> Free Printables</a>
-    <a href="blog.html" class="button"> Read the Blog</a>
-  </div>
-
-  <section>
-    <div class="storybook-card">
-      <h1 class="section-title"> Welcome to Mighty Mike Tales</h1>
-      <p>
-        Step into a world filled with courage, imagination, friendship, mystery, and adventure.
-        Mighty Mike Tales is where young readers can discover fun stories, colorful characters,
-        free activities, and books made to spark big dreams.
-      </p>
+  <p class="print-only">Mighty Mike Tales · mightymiketales.com</p>
+  <header class="site-header">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/brand-mark.png" width="88" height="88" alt="">
+        <span>Mighty Mike <em>Tales</em></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="bars" aria-hidden="true"></span>
+        <span class="nav-toggle-text">Menu</span>
+      </button>
+      
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="/" aria-current="page">Home</a></li><li><a href="/books/">Books</a></li><li><a href="/activities/">Activities</a></li><li><a href="/stories/">Stories</a></li><li><a href="/about/">About</a></li><li><a href="/visits/">School Visits</a></li>
+      </ul>
+      <a class="btn btn-small" href="/books/">Shop books</a>
+    </nav>
     </div>
-  </section>
-
-  <section id="books">
-    <h2 class="section-title"> Featured Books</h2>
-
-    <div class="book-grid">
-
-      <div class="book-card new-release">
-        <span class="new-badge">New Release</span>
-        <img src="cover-little-brother.jpg" alt="Cover of Little Brother by Michael Schulwitz Jr.: two smiling brothers flex and jump on a bright blue background with colorful confetti">
-        <h3>Little Brother</h3>
+  </header>
+  
+  <main id="main">
+    <div class="wrap hero">
+      <div>
+        <p class="eyebrow">Children’s author · Michigan</p>
+        <h1>Picture books for read-aloud time</h1>
+        <p class="lede">Michael Schulwitz Jr. writes stories about brothers, bravery, birds, and the silly moments families actually live. Buy a book, or print a free activity to go with it.</p>
+        <div class="cta-row">
+          <a class="btn" href="/books/">Shop the books</a>
+          <a class="btn btn-secondary" href="/activities/">Free activities</a>
+        </div>
+        <ul class="trust">
+          <li>Father of four</li>
+          <li>Christian children’s author</li>
+          <li><a href="https://www.dadsforchrist.org/" target="_blank" rel="noopener noreferrer">Founder of Dads for Christ</a></li>
+        </ul>
+      </div>
+      <aside class="hero-feature" aria-label="Featured book">
+        <div class="kicker-row"><span class="chip">New</span></div>
+        <a class="cover-frame" href="/books/little-brother/" aria-label="Little Brother">
+          <img src="/assets/covers/little-brother.jpg" width="900" height="900" alt="Cover of Little Brother: two smiling brothers flex and jump on a bright blue background">
+        </a>
+        <h2>Little Brother</h2>
         <p>A funny read-aloud poem about a giggly, messy little brother who tickles, copies, and jumps off the couch.</p>
-        <a href="https://www.amazon.com/dp/B0HPX4CRNV" class="button" target="_blank" rel="noopener">Buy on Amazon</a>
-      </div>
-
-      <div class="book-card">
-        <img src="rocco-cover.jpg" alt="Rocco's Spooky Adventure Cover">
-        <h3>Rocco’s Spooky Adventure</h3>
-        <p>A brave little raccoon gets lost in the woods and discovers that fear can lead to friendship and courage.</p>
-        <a href="https://www.amazon.com/dp/B0D7SN7BTL" class="button" target="_blank">Buy on Amazon</a>
-      </div>
-
-      <div class="book-card">
-        <img src="cover-birdie.jpg" alt="Cover of Birdie Birdie in the Sky by Michael Schulwitz Jr.: a smiling girl with curly hair reaches toward a yellow bird in a sunny meadow">
-        <h3>Birdie Birdie in the Sky</h3>
-        <p>A silly, fun rhyming story featuring a joyful girl and a plump yellow bird on a whimsical sky-high adventure.</p>
-        <a href="https://www.amazon.com/dp/B0HQBD368J" class="button" target="_blank" rel="noopener">Buy on Amazon (Hardcover &amp; Paperback)</a>
-      </div>
-
+        <div class="buy-row">
+          <a class="btn" href="https://www.amazon.com/dp/B0HPX4CRNV" target="_blank" rel="noopener noreferrer">Buy on Amazon<span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="btn btn-secondary" href="/books/little-brother/">See the book</a>
+        </div>
+      </aside>
     </div>
-  </section>
 
-  <section>
-    <h2 class="section-title"> Choose Your Adventure</h2>
-
-    <div class="quest-grid">
-
-      <div class="quest-card">
-        <h3> Stories</h3>
-        <p>Read updates, short stories, and behind-the-scenes author posts.</p>
-        <a href="stories.html" class="button">Read Stories</a>
+    <section class="section" aria-labelledby="books-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="books-heading">The books</h2>
+            <p>Three titles are ready to buy. Two more are listed, with covers and store links still to come.</p>
+          </div>
+          <a class="btn btn-secondary btn-small" href="/books/">All books</a>
+        </div>
+        <div class="book-grid">
+          <article class="book-card">
+            <a class="cover-frame" href="/books/little-brother/" aria-label="Little Brother">
+              <img src="/assets/covers/little-brother.jpg" width="900" height="900" alt="" loading="lazy">
+            </a>
+            <div class="kicker-row"><span class="chip">New</span></div>
+            <h3><a href="/books/little-brother/">Little Brother</a></h3>
+            <p class="meta">Picture book · ISBN 9798183014723</p>
+            <p>A big brother tells the truth about tickles, copies, and couch-jumping.</p>
+            <div class="card-actions">
+              <a class="btn btn-small" href="https://www.amazon.com/dp/B0HPX4CRNV" target="_blank" rel="noopener noreferrer">Amazon<span class="sr-only"> (opens in a new tab)</span></a>
+            </div>
+          </article>
+          <article class="book-card">
+            <a class="cover-frame" href="/books/birdie-birdie-in-the-sky/" aria-label="Birdie Birdie in the Sky">
+              <img src="/assets/covers/birdie.jpg" width="900" height="900" alt="" loading="lazy">
+            </a>
+            <div class="kicker-row"><span class="chip chip-sage">Remastered</span></div>
+            <h3><a href="/books/birdie-birdie-in-the-sky/">Birdie Birdie in the Sky</a></h3>
+            <p class="meta">Picture book · Paperback $9.99 · Hardcover $19.99</p>
+            <p>A rhyming story about a joyful girl and a plump yellow bird.</p>
+            <div class="card-actions">
+              <a class="btn btn-small" href="https://www.amazon.com/dp/B0F57G7DL1" target="_blank" rel="noopener noreferrer">Paperback<span class="sr-only"> (opens in a new tab)</span></a>
+              <a class="btn btn-small btn-secondary" href="https://www.amazon.com/dp/B0HQBD368J" target="_blank" rel="noopener noreferrer">Hardcover<span class="sr-only"> (opens in a new tab)</span></a>
+            </div>
+          </article>
+          <article class="book-card">
+            <a class="cover-frame" href="/books/roccos-spooky-adventure/" aria-label="Rocco’s Spooky Adventure">
+              <img src="/assets/covers/rocco.jpg" width="900" height="1118" alt="" loading="lazy">
+            </a>
+            <h3><a href="/books/roccos-spooky-adventure/">Rocco’s Spooky Adventure</a></h3>
+            <p class="meta">Picture book</p>
+            <p>A little raccoon gets lost in the woods and finds courage and a friend.</p>
+            <div class="card-actions">
+              <a class="btn btn-small" href="https://www.amazon.com/dp/B0D7SN7BTL" target="_blank" rel="noopener noreferrer">Amazon<span class="sr-only"> (opens in a new tab)</span></a>
+            </div>
+          </article>
+          <article class="book-card">
+            <!-- TODO: Reach One! needs a cover, blurb, age range, ISBN, and buy links. Do not invent them. -->
+            <div class="cover-frame"><div class="cover-soon"><span>Cover coming soon</span><strong>Reach One!</strong></div></div>
+            <div class="kicker-row"><span class="chip chip-quiet">Details coming</span></div>
+            <h3><a href="/books/reach-one/">Reach One!</a></h3>
+            <p>A Mighty Mike Tales children’s book. The cover, description, and store links are not on file yet.</p>
+          </article>
+          <article class="book-card">
+            <!-- TODO: I Love Every Version of You needs a cover, blurb, age range, ISBN, and buy links. Do not invent them. -->
+            <div class="cover-frame"><div class="cover-soon sage"><span>Cover coming soon</span><strong>I Love Every Version of You</strong></div></div>
+            <div class="kicker-row"><span class="chip chip-quiet">Details coming</span></div>
+            <h3><a href="/books/i-love-every-version-of-you/">I Love Every Version of You</a></h3>
+            <p>A Mighty Mike Tales children’s book. The cover, description, and store links are not on file yet.</p>
+          </article>
+        </div>
       </div>
+    </section>
 
-      <div class="quest-card">
-        <h3> Activities</h3>
-        <p>Download coloring pages and fun printables for young readers.</p>
-        <a href="coloring.html" class="button">Get Printables</a>
+    <section class="section" aria-labelledby="activities-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="activities-heading">For parents and teachers</h2>
+            <p>Coloring pages you can print today, plus read-along ideas tied to the books.</p>
+          </div>
+        </div>
+        <div class="trio">
+          <article class="info-card">
+            <h3>Coloring pages</h3>
+            <p>Print Birdie, Rocco, and a set of raccoon drawings. More sheets will be added as they’re ready.</p>
+            <a class="btn btn-secondary btn-small" href="/activities/">Browse printables</a>
+          </article>
+          <article class="info-card">
+            <h3>Read-along ideas</h3>
+            <p>Short prompts for before, during, and after the story. Made for laps, classrooms, and libraries.</p>
+            <a class="btn btn-secondary btn-small" href="/activities/read-along/">Open the read-along</a>
+          </article>
+          <article class="info-card">
+            <h3>Free stories</h3>
+            <p>Two short stories to read on a screen: a junior golf day, and a puppy’s first trip to the vet.</p>
+            <a class="btn btn-secondary btn-small" href="/stories/">Read a story</a>
+          </article>
+        </div>
       </div>
+    </section>
 
-      <div class="quest-card" id="etsy">
-        <h3> Shop</h3>
-        <p>Find Mighty Mike Tales bookmarks, stickers, and reader goodies.</p>
-        <a href="https://www.etsy.com/shop/MightyMikeTales?ref=dashboard-header" class="button" target="_blank">Shop Etsy</a>
+    <section class="section" aria-labelledby="about-heading">
+      <div class="wrap">
+        <div class="about-band">
+          <img src="/assets/avatar.jpg" width="720" height="720" alt="Illustrated portrait of Michael Schulwitz Jr.">
+          <div>
+            <h2 id="about-heading">Meet Michael</h2>
+            <p>Michael Schulwitz Jr. is a Christian children’s author and a father of four in Michigan. <em>Little Brother</em> began as a poem he wrote in fourth grade. He also founded <a href="https://www.dadsforchrist.org/" target="_blank" rel="noopener noreferrer">Dads for Christ</a>.</p>
+            <div class="cta-row">
+              <a class="btn" href="/about/">About the author</a>
+              <a class="btn btn-secondary" href="/visits/">Book a visit</a>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
 
+    <section class="section" id="newsletter" aria-labelledby="news-heading">
+      <div class="wrap">
+        <div class="newsletter">
+          <div>
+            <h2 id="news-heading">Join the Adventure Club</h2>
+            <p>New books, free printables, and visit news. Just your name and email.</p>
+          </div>
+          <form action="https://formspree.io/f/xdkeproy" method="post">
+            <input type="hidden" name="_subject" value="Adventure Club signup from mightymiketales.com">
+            <p class="hp" aria-hidden="true"><label>Leave blank<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+            <div class="field">
+              <label for="news-name">Your name</label>
+              <input id="news-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="news-email">Email</label>
+              <input id="news-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <button class="btn btn-gold" type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p><strong>Mighty Mike Tales</strong></p>
+        <p>Children’s books by Michael Schulwitz Jr.</p>
+        <p><a href="/#newsletter">Join the Adventure Club</a></p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="/books/">Books</a></li>
+          <li><a href="/activities/">Activities</a></li>
+          <li><a href="/stories/">Free stories</a></li>
+          <li><a href="/about/">About the author</a></li>
+          <li><a href="/visits/">School visits</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Elsewhere</h2>
+        <ul>
+          <li><a href="https://www.facebook.com/profile.php?id=61576012108925" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.etsy.com/shop/MightyMikeTales" target="_blank" rel="noopener noreferrer">Etsy shop<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.dadsforchrist.org/" target="_blank" rel="noopener noreferrer">Dads for Christ<span class="sr-only"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
     </div>
-  </section>
-
-  <section id="about">
-    <div class="about-card">
-      <h2 class="section-title"> Meet the Author</h2>
-      <img src="michael-avatar.png" alt="Cartoon avatar of Michael Schulwitz Jr.">
-      <p>
-        Michael Schulwitz Jr. is a passionate children’s storyteller and dad of four.
-        His books are inspired by his children’s curiosity, laughter, and imagination.
-        He hopes to help kids explore bravery, kindness, creativity, and adventure through fun stories.
-      </p>
-
-      <a class="button" href="contact.html"> Contact Me</a>
-      <a class="button" href="https://www.facebook.com/profile.php?id=61576012108925" target="_blank"> Follow on Facebook</a>
-    </div>
-  </section>
-
-  <section id="contact" class="newsletter">
-    <h2>Join the Adventure Club</h2>
-    <p>Sign up for updates about new books, free printables, and Mighty Mike Tales news.</p>
-
-    <form action="https://formspree.io/f/xdkeproy" method="POST">
-      <input type="text" name="name" placeholder="Your Name" required>
-      <input type="email" name="email" placeholder="Your Email" required>
-      <button type="submit" class="button green">Subscribe</button>
-    </form>
-  </section>
-
-  <footer>
-    © 2026 Michael Schulwitz Jr. | Mighty Mike Tales
+    <p class="wrap legal">© 2026 Michael Schulwitz Jr. · Mighty Mike Tales</p>
   </footer>
-
+  <script src="/js/site.js" defer></script>
 </body>
-
 </html>
