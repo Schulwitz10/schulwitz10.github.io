@@ -7,7 +7,9 @@ You do not need to know how to code. The words on the site live in two lists. Gi
 - Cover pictures: `assets/covers/`
 - New coloring files: `printables/`
 
-Only type a link, ISBN, or price that you already have. If you do not have it, leave that line out. The site will say “coming soon” instead of making one up.
+Only type a link, ISBN, or price that you already have. If you do not have it, leave that line out. The public pages simply skip anything that is not filled in.
+
+A book stays off the site while `visible: false` is in its block and `published: false` is in its file in `_books`. *Reach One!* is set up that way. When you have a real cover and description, delete `visible: false`, open `_books/reach-one.md`, and delete the `published: false` line.
 
 ## Add a book
 
@@ -53,7 +55,7 @@ Paste this under the other books in `_data/books.yml` and fill in what you know.
       isbn: "000-0-0000-0000-0"
       store: Amazon
       url: https://www.amazon.com/dp/XXXXXXXXXX
-  retailer_note: "Barnes & Noble and Bookshop links are not on file yet."
+  # retailer_note: "Paperback and hardcover are both on the Amazon page."  # only if that helps a parent
   read_together:
     - "One thing to do while you read the book aloud."
   read_along:

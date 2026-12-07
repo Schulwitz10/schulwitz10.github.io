@@ -1,0 +1,37 @@
+---
+layout: page
+title: Story dice
+description: Roll a character, a place, and an event, then tell a story together. No account and no tracking.
+active: activities
+permalink: /activities/games/story/
+extra_css: /css/games.css
+---
+<main id="main" class="page">
+  <div class="wrap game-panel">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/activities/">Fun &amp; Activities</a></li><li aria-current="page">Story dice</li></ol></nav>
+    <h1>Story dice</h1>
+    <p>Roll, then tell the story out loud with someone you love.</p>
+    <button class="btn roll" type="button" id="roll">Roll</button>
+    <div class="story-result" id="story-result" aria-live="polite">
+      <p><strong>Who: </strong><span id="who">A giggly little brother</span></p>
+      <p><strong>Where: </strong><span id="where">a sunny meadow</span></p>
+      <p><strong>What happens: </strong><span id="what">they share a snack</span></p>
+    </div>
+  </div>
+</main>
+<script>
+(function () {
+  var who = ["a giggly little brother", "a plump yellow bird", "a brave raccoon", "a kind dad", "two friends"];
+  var where = ["a sunny meadow", "a not-too-dark forest", "the front porch", "a library rug", "a backyard"];
+  var what = ["they share a snack", "someone feels nervous and keeps going", "they make up a rhyme", "they dance", "they help a friend"];
+  function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+  document.getElementById("roll").addEventListener("click", function () {
+    var a = pick(who);
+    var b = pick(where);
+    var c = pick(what);
+    document.getElementById("who").textContent = a;
+    document.getElementById("where").textContent = b;
+    document.getElementById("what").textContent = c;
+  });
+})();
+</script>

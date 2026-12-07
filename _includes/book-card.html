@@ -7,10 +7,10 @@
 <article class="book-card card-{{ book.card }}">
   <a class="cover-frame" href="/books/{{ book.slug }}/" aria-label="{{ book.title }}">
     {% if book.cover %}
-      <img src="{{ book.cover }}" width="{{ book.cover_width | default: 800 }}" height="{{ book.cover_height | default: 800 }}" alt="" {% unless include.eager %}loading="lazy"{% endunless %}>
+      <img src="{{ book.cover }}" width="{{ book.cover_width | default: 800 }}" height="{{ book.cover_height | default: 800 }}" alt="{{ book.cover_alt | default: book.title }}" {% unless include.eager %}loading="lazy"{% endunless %}>
     {% else %}
       {% comment %}TODO: {{ book.title }} needs a cover file. Put the path in cover: in _data/books.yml. Do not invent art.{% endcomment %}
-      <div class="cover-soon {{ book.placeholder_class }}"><span>Cover coming soon</span><strong>{{ book.title }}</strong></div>
+      <div class="cover-soon {{ book.placeholder_class }}"><strong>{{ book.title }}</strong></div>
     {% endif %}
   </a>
   {% if book.badge %}

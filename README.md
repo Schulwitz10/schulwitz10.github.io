@@ -18,4 +18,4 @@ Old addresses (`books.html`, `coloring.html`, `contact.html`, `stories.html`, `b
 
 Buy links, ISBNs, and prices are only shown when they are already known.
 
-To add a book or a coloring page, follow [ADDING-BOOKS.md](ADDING-BOOKS.md). The lists are `_data/books.yml` and `_data/activities.yml`.
+To add a book, follow [ADDING-BOOKS.md](ADDING-BOOKS.md). To add a coloring page or family activity, follow [ADDING-ACTIVITIES.md](ADDING-ACTIVITIES.md).

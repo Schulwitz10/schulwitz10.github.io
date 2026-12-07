@@ -1,0 +1,56 @@
+---
+layout: page
+title: Find the raccoon
+description: Spot Mighty Mike the raccoon hiding in a grid. No account and no tracking.
+active: activities
+permalink: /activities/games/find/
+extra_css: /css/games.css
+---
+<main id="main" class="page">
+  <div class="wrap game-panel">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/activities/">Fun &amp; Activities</a></li><li aria-current="page">Find the raccoon</li></ol></nav>
+    <h1>Find the raccoon</h1>
+    <p>One of these spots is Mighty Mike. Use Tab and Enter, or tap.</p>
+    <p id="find-status" aria-live="polite">Round 1 of 5.</p>
+    <div class="find-grid" id="find-grid" role="group" aria-label="Hiding spots"></div>
+  </div>
+</main>
+<script>
+(function () {
+  var grid = document.getElementById("find-grid");
+  var status = document.getElementById("find-status");
+  var round = 1;
+  var found = 0;
+  var total = 5;
+
+  function place() {
+    grid.innerHTML = "";
+    var spot = Math.floor(Math.random() * 12);
+    for (var i = 0; i < 12; i++) {
+      var button = document.createElement("button");
+      button.type = "button";
+      var isRaccoon = i === spot;
+      button.setAttribute("aria-label", isRaccoon ? "Mighty Mike the raccoon" : "Empty tree " + (i + 1));
+      button.textContent = isRaccoon ? "🦝" : "🌳";
+      button.addEventListener("click", function (event) {
+        var chosen = event.currentTarget.getAttribute("aria-label").indexOf("Mighty Mike") === 0;
+        if (chosen) {
+          event.currentTarget.classList.add("found");
+          found += 1;
+          if (found >= total) {
+            status.textContent = "You found Mighty Mike all " + total + " times.";
+            return;
+          }
+          round += 1;
+          status.textContent = "Yes, that is Mighty Mike. Round " + round + " of " + total + ".";
+          place();
+        } else {
+          status.textContent = "Not there. Keep looking.";
+        }
+      });
+      grid.appendChild(button);
+    }
+  }
+  place();
+})();
+</script>
