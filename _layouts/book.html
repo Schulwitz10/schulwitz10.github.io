@@ -36,9 +36,7 @@
   <meta name="theme-color" content="#fff8ee">
   <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/site.css">
   <script type="application/ld+json">
   {
@@ -90,7 +88,7 @@
             <img src="{{ book.cover }}" width="{{ book.cover_width | default: 800 }}" height="{{ book.cover_height | default: 800 }}" alt="{{ book.cover_alt }}">
           {% else %}
             {% comment %}TODO: add a cover for {{ book.title }} in _data/books.yml.{% endcomment %}
-            <div class="cover-soon {{ book.placeholder_class }}"><span>Cover coming soon</span><strong>{{ book.title }}</strong></div>
+            <div class="cover-soon {{ book.placeholder_class }}"><strong>{{ book.title }}</strong></div>
           {% endif %}
         </div>
         <div>
@@ -128,12 +126,6 @@
                 <a class="btn btn-secondary" href="/activities/read-along/#{{ anchor }}">Read-along ideas</a>
               {% endif %}
             </div>
-          {% else %}
-            {% comment %}TODO: {{ book.title }} buy links are unknown. Add real urls. Do not invent them.{% endcomment %}
-            <div class="placeholder">
-              <h2>Buy link coming soon</h2>
-              <p>There is no Amazon, Barnes &amp; Noble, or Bookshop link on file for this title. Nothing is shown here until a real link is added.</p>
-            </div>
           {% endif %}
           {% if book.retailer_note %}
             <p class="note">{{ book.retailer_note }}</p>
@@ -161,21 +153,15 @@
             <p><a href="/activities/read-along/#{{ anchor }}">Print the {{ book.title }} read-along sheet</a></p>
           {% endif %}
         {% endif %}
-        <h2>Activities</h2>
         {% assign sheets = 0 %}
         {% for group in site.data.activities %}
-          {% if group.book == book.slug %}
+          {% if group.book == book.slug and group.pages.size > 0 %}
             {% assign sheets = group.pages.size %}
           {% endif %}
         {% endfor %}
-        {% if sheets > 0 %}
-          <p><a class="btn" href="/activities/#{{ anchor }}">Coloring pages</a></p>
-        {% else %}
-          <div class="placeholder">
-            <h3>Coloring page coming soon</h3>
-            <p>{{ book.activity_placeholder | default: "A printable for this book has not been added yet." }}</p>
-            {% comment %}TODO: add a coloring page for {{ book.title }} in _data/activities.yml.{% endcomment %}
-          </div>
+        {% if sheets > 0 or book.simple_activity or book.read_along %}
+          <h2>Activities</h2>
+          <p><a class="btn" href="/activities/#pack-{{ book.slug }}">Family activity pack</a></p>
         {% endif %}
       </div>
     </div>

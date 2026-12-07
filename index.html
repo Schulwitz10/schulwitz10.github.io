@@ -22,9 +22,7 @@
   <meta name="theme-color" content="#fff8ee">
   <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/site.css">
   <script type="application/ld+json">
 {
@@ -59,13 +57,20 @@
       "@type": "ItemList",
       "name": "Books by Michael Schulwitz Jr.",
       "itemListElement": [
+          {% assign listed = 0 %}
+        {% assign comma = false %}
         {% for book in site.data.books %}
+          {% unless book.visible == false %}
+          {% assign listed = listed | plus: 1 %}
+          {% if comma %},{% endif %}
         {
           "@type": "ListItem",
-          "position": {{ forloop.index }},
+          "position": {{ listed }},
           "name": {{ book.title | jsonify }},
           "url": "https://www.mightymiketales.com/books/{{ book.slug }}/"
-        }{% unless forloop.last %},{% endunless %}
+        }
+          {% assign comma = true %}
+          {% endunless %}
         {% endfor %}
       ]
     }
@@ -89,9 +94,9 @@
       
     <nav id="site-nav" class="site-nav" aria-label="Primary">
       <ul>
-        <li><a href="/" aria-current="page">Home</a></li><li><a href="/books/">Books</a></li><li><a href="/activities/">Activities</a></li><li><a href="/stories/">Stories</a></li><li><a href="/about/">About</a></li><li><a href="/visits/">School Visits</a></li>
+        <li><a href="/" aria-current="page">Home</a></li><li><a href="/books/">Books</a></li><li><a href="/activities/">Fun &amp; Activities</a></li><li><a href="/stories/">Stories</a></li><li><a href="/about/">About</a></li><li><a href="/visits/">School Visits</a></li>
       </ul>
-      <a class="btn btn-small" href="/books/">Shop books</a>
+      <a class="btn btn-small" href="/activities/">Free activities</a>
     </nav>
     </div>
   </header>
@@ -101,10 +106,10 @@
       <div>
         <p class="eyebrow"><span class="spark" aria-hidden="true">★</span>Children’s author · Michigan</p>
         <h1>Stories kids ask to hear again</h1>
-        <p class="lede">Michael Schulwitz Jr. writes stories about brothers, bravery, birds, and the silly moments families actually live. Buy a book, or print a free activity to go with it.</p>
+        <p class="lede">Michael Schulwitz Jr. writes stories about brothers, bravery, birds, and the silly moments families actually live. Print a page, play a game, or find a book to read together.</p>
         <div class="cta-row">
-          <a class="btn" href="/books/">Shop the books</a>
-          <a class="btn btn-secondary" href="/activities/">Free activities</a>
+          <a class="btn" href="/activities/">Play &amp; print free activities</a>
+          <a class="btn btn-secondary" href="/books/">Meet the books</a>
         </div>
         <ul class="trust">
           <li>Father of four</li>
@@ -115,52 +120,54 @@
       {% include featured-book.html %}
     </div>
 
+    <div class="wave wave-sun" aria-hidden="true"></div>
+    <section class="section" aria-labelledby="activities-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="activities-heading">Play and print, free</h2>
+            <p>Coloring pages, games, and read-aloud ideas for home or a classroom.</p>
+          </div>
+        </div>
+        <div class="trio">
+          <a class="play-tile tile-meadow" href="/activities/#packs">
+            <span class="tile-icon" aria-hidden="true">✎</span>
+            <h3>Activity packs</h3>
+            <p>A pack for each book: color, read, and try one new idea.</p>
+            <span class="btn btn-secondary btn-small">Open the packs</span>
+          </a>
+          <a class="play-tile tile-sun" href="/activities/#games">
+            <span class="tile-icon" aria-hidden="true">★</span>
+            <h3>Games</h3>
+            <p>Memory, word play, and a raccoon hunt. No sign-up.</p>
+            <span class="btn btn-secondary btn-small">Play a game</span>
+          </a>
+          <a class="play-tile tile-sky" href="/activities/#coloring">
+            <span class="tile-icon" aria-hidden="true">♪</span>
+            <h3>Coloring pages</h3>
+            <p>Birdie, Rocco, and a raccoon in costumes.</p>
+            <span class="btn btn-secondary btn-small">See the pages</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <div class="wave wave-sky" aria-hidden="true"></div>
     <section class="section" aria-labelledby="books-heading">
       <div class="wrap">
         <div class="section-head">
           <div>
             <h2 id="books-heading">The books</h2>
-            <p>Every book is listed here. A card says when a cover or a store link is still on the way.</p>
+            <p>Picture books to read aloud together.</p>
           </div>
           <a class="btn btn-secondary btn-small" href="/books/">All books</a>
         </div>
         <div class="book-grid">
           {% for book in site.data.books %}
-            {% include book-card.html book=book compact=true %}
+            {% unless book.visible == false %}
+              {% include book-card.html book=book compact=true %}
+            {% endunless %}
           {% endfor %}
-        </div>
-      </div>
-    </section>
-
-    <div class="wave wave-sun" aria-hidden="true"></div>
-    <section class="section" aria-labelledby="activities-heading">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <h2 id="activities-heading">Make something after the story</h2>
-            <p>Coloring pages you can print today, plus read-along ideas tied to the books.</p>
-          </div>
-        </div>
-        <div class="trio">
-          <a class="play-tile tile-meadow" href="/activities/">
-            <span class="tile-icon" aria-hidden="true">✎</span>
-            <h3>Coloring pages</h3>
-            <p>Print Birdie, Rocco, and a set of raccoon drawings.</p>
-            <span class="btn btn-secondary btn-small">Browse printables</span>
-          </a>
-          <a class="play-tile tile-sun" href="/activities/read-along/">
-            <span class="tile-icon" aria-hidden="true">★</span>
-            <h3>Read-along ideas</h3>
-            <p>Short prompts for laps, classrooms, and libraries.</p>
-            <span class="btn btn-secondary btn-small">Open the read-along</span>
-          </a>
-          <a class="play-tile tile-sky" href="/stories/">
-            <span class="tile-icon" aria-hidden="true">♪</span>
-            <h3>Free stories</h3>
-            <p>A junior golf day, and a puppy’s first trip to the vet.</p>
-            <span class="btn btn-secondary btn-small">Read a story</span>
-          </a>
         </div>
       </div>
     </section>
@@ -186,18 +193,24 @@
         <div class="newsletter">
           <div>
             <h2 id="news-heading">Join the Adventure Club</h2>
-            <p>New books, free printables, and visit news. Just your name and email.</p>
+            <p class="grownup-label">For parents, grown-ups and teachers</p>
+            <p>New books, free printables, and visit news.</p>
+            <p>Kids: please ask a grown-up to sign up. <a href="/privacy/">Privacy (for parents)</a></p>
           </div>
           <form action="https://formspree.io/f/xdkeproy" method="post">
             <input type="hidden" name="_subject" value="Adventure Club signup from mightymiketales.com">
             <p class="hp" aria-hidden="true"><label>Leave blank<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
             <div class="field">
-              <label for="news-name">Your name</label>
-              <input id="news-name" name="name" type="text" autocomplete="name" required>
+              <label for="news-name">Grown-up’s first name</label>
+              <input id="news-name" name="name" type="text" autocomplete="given-name" required>
             </div>
             <div class="field">
               <label for="news-email">Email</label>
               <input id="news-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field check">
+              <input id="news-adult" name="adult" type="checkbox" value="yes" required>
+              <label for="news-adult">I’m 18 or older (a parent, guardian or teacher)</label>
             </div>
             <button class="btn btn-gold" type="submit">Subscribe</button>
           </form>
@@ -218,7 +231,7 @@
         <h2>Explore</h2>
         <ul>
           <li><a href="/books/">Books</a></li>
-          <li><a href="/activities/">Activities</a></li>
+          <li><a href="/activities/">Fun &amp; Activities</a></li>
           <li><a href="/stories/">Free stories</a></li>
           <li><a href="/about/">About the author</a></li>
           <li><a href="/visits/">School visits</a></li>
@@ -233,7 +246,7 @@
         </ul>
       </div>
     </div>
-    <p class="wrap legal">© 2026 Michael Schulwitz Jr. · Mighty Mike Tales</p>
+    <p class="wrap legal">© 2026 Michael Schulwitz Jr. · Mighty Mike Tales · <a href="/privacy/">Privacy (for parents)</a></p>
   </footer>
   <script src="/js/site.js" defer></script>
 </body>

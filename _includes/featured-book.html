@@ -15,7 +15,7 @@
     {% if featured.cover %}
       <img src="{{ featured.cover }}" width="{{ featured.cover_width | default: 800 }}" height="{{ featured.cover_height | default: 800 }}" alt="{{ featured.cover_alt }}">
     {% else %}
-      <div class="cover-soon {{ featured.placeholder_class }}"><span>Cover coming soon</span><strong>{{ featured.title }}</strong></div>
+      <div class="cover-soon {{ featured.placeholder_class }}"><strong>{{ featured.title }}</strong></div>
     {% endif %}
   </a>
   <h2>{{ featured.title }}</h2>
@@ -27,8 +27,6 @@
           <a class="btn {% if forloop.index > 1 %}btn-secondary{% endif %}" href="{{ edition.url }}" target="_blank" rel="noopener noreferrer">{% if edition.price %}{{ edition.format }} · {{ edition.price }}{% else %}Buy on {{ edition.store | default: "Amazon" }}{% endif %}<span class="sr-only"> (opens in a new tab)</span></a>
         {% endif %}
       {% endfor %}
-    {% else %}
-      <span class="chip chip-quiet">Coming soon</span>
     {% endif %}
     <a class="btn btn-secondary" href="/books/{{ featured.slug }}/">See the book</a>
   </div>

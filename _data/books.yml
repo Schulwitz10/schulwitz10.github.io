@@ -33,7 +33,13 @@
       isbn: "979-8-1682-0195-7"
       store: Amazon
       url: https://www.amazon.com/dp/B0HTYH58P6
-  retailer_note: "Paperback and hardcover are both on the Amazon page above. Barnes & Noble and Bookshop links are not on file yet."
+  retailer_note: "Paperback and hardcover are both on the Amazon page above."
+  simple_activity:
+    title: Two pictures of you
+    steps:
+      - "Draw you when you were little."
+      - "Draw you now."
+      - "Tell someone one thing that stayed the same."
   read_together:
     - "Look at the cover before you start. A father and a little girl are dancing. What do you think this story is about?"
     - "The book rhymes. Tap when you hear words that sound alike."
@@ -72,7 +78,12 @@
       isbn: "9798183014723"
       store: Amazon
       url: https://www.amazon.com/dp/B0HPX4CRNV
-  retailer_note: "Barnes & Noble and Bookshop links are not on file yet."
+  simple_activity:
+    title: Kind copycat
+    steps:
+      - "Think of a person you love who is younger or smaller than you."
+      - "Copy one kind thing they do, like a smile, a hug, or sharing a toy."
+      - "Tell them you noticed."
   read_together:
     - "Read it twice. The second time, invite kids to join any line that repeats."
     - "Pause on the silly parts and let the room react before you turn the page."
@@ -88,8 +99,6 @@
       - "The big brother feels two things at once. Ask: when has someone you love been both funny and a handful?"
       - "Who is your “little” person: a brother, sister, cousin, or friend? What is one kind thing you could do for them today?"
       - "Draw the silliest jump you can imagine."
-  activity_placeholder: "There is no Little Brother coloring page or activity sheet in the library yet. The read-along ideas are ready to use."
-
 - slug: birdie-birdie-in-the-sky
   title: Birdie Birdie in the Sky
   anchor: birdie
@@ -119,7 +128,12 @@
       asin: B0HQBD368J
       store: Amazon
       url: https://www.amazon.com/dp/B0HQBD368J
-  retailer_note: "Barnes & Noble and Bookshop links are not on file yet."
+  simple_activity:
+    title: Rhyme walk
+    steps:
+      - "Read a page and clap the rhymes."
+      - "Look outside or out a window and name a bird you see."
+      - "Make up one silly rhyme about that bird."
   read_together:
     - "Tap or snap when a rhyme lands, then invite kids to guess the next one."
     - "Look at the cover before you start. What might a girl and a yellow bird do together?"
@@ -154,7 +168,12 @@
       store: Amazon
       asin: B0D7SN7BTL
       url: https://www.amazon.com/dp/B0D7SN7BTL
-  retailer_note: "A price, ISBN, and other store links are not on file yet."
+  simple_activity:
+    title: Brave moment
+    steps:
+      - "Think of a time something felt a little spooky or new."
+      - "Draw yourself doing it anyway."
+      - "Name one person or friend who helped."
   read_together:
     - "Before you open the book, ask what could feel spooky about the woods, and what could feel friendly."
     - "Afterward, ask when Rocco was brave, and when a child has felt nervous and kept going."
@@ -171,6 +190,7 @@
   activity_placeholder: "The Color Rocco page is on the activities page."
 
 - slug: reach-one
+  visible: false
   title: "Reach One!"
   card: peach
   badge: "Details coming"
@@ -178,7 +198,7 @@
   format: "Children’s book"
   description: "Reach One! by Michael Schulwitz Jr. Cover, description, and store links will be added when they are available."
   summary: "A children’s book by Michael Schulwitz Jr. The cover, description, age range, and store links are not on this site yet."
-  card_blurb: "Cover, description, age range, and buy links are not on file yet."
+  # card_blurb: write one sentence when this book is ready to show
   # cover: add the path after you drop the image in assets/covers/
   # age: leave off until you know it
   # editions: add a block with url, isbn, and price only when you have the real ones

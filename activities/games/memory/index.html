@@ -1,0 +1,126 @@
+---
+layout: page
+title: Memory match
+description: A matching game with pictures from Mighty Mike Tales. No account and no tracking.
+active: activities
+permalink: /activities/games/memory/
+extra_css: /css/games.css
+---
+<main id="main" class="page">
+  <div class="wrap game-panel">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/activities/">Fun &amp; Activities</a></li><li aria-current="page">Memory match</li></ol></nav>
+    <h1>Memory match</h1>
+    <p>Flip two cards. Find the pairs. Use Tab and Enter, or tap a card.</p>
+    <p id="memory-status" aria-live="polite">Find all six pairs.</p>
+    <div class="memory-grid" id="memory-grid"></div>
+    <button class="btn" type="button" id="memory-reset">Play again</button>
+  </div>
+</main>
+<script>
+(function () {
+  var pairs = [
+    { id: "raccoon", label: "Raccoon", icon: "🦝" },
+    { id: "bird", label: "Bird", icon: "🐦" },
+    { id: "heart", label: "Heart", icon: "💛" },
+    { id: "star", label: "Star", icon: "⭐" },
+    { id: "book", label: "Book", icon: "📖" },
+    { id: "moon", label: "Moon", icon: "🌙" }
+  ];
+  var deck = pairs.concat(pairs).map(function (card, i) {
+    return { id: card.id, label: card.label, icon: card.icon, key: card.id + "-" + i };
+  });
+  var grid = document.getElementById("memory-grid");
+  var status = document.getElementById("memory-status");
+  var open = [];
+  var lock = false;
+  var moves = 0;
+  var matched = 0;
+
+  function shuffle(list) {
+    for (var i = list.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = list[i];
+      list[i] = list[j];
+      list[j] = tmp;
+    }
+    return list;
+  }
+
+  function bestKey() { return "mmt-memory-best"; }
+
+  function announce() {
+    var best = "";
+    try {
+      var saved = localStorage.getItem(bestKey());
+      if (saved) best = " Best on this device: " + saved + " moves.";
+    } catch (e) {}
+    if (matched === pairs.length) {
+      try { localStorage.setItem(bestKey(), String(moves)); } catch (e) {}
+      status.textContent = "You found every pair in " + moves + " moves. That score stays only on this device." + best;
+    } else {
+      status.textContent = matched + " pairs found. " + moves + " moves." + best;
+    }
+  }
+
+  function flip(button, faceUp) {
+    button.setAttribute("aria-pressed", faceUp ? "true" : "false");
+    button.querySelector(".face").hidden = !faceUp;
+    var label = button.getAttribute("data-label");
+    button.setAttribute("aria-label", faceUp ? label + ", face up" : label + ", face down");
+  }
+
+  function build() {
+    grid.innerHTML = "";
+    open = [];
+    lock = false;
+    moves = 0;
+    matched = 0;
+    shuffle(deck);
+    deck.forEach(function (card) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("data-id", card.id);
+      button.setAttribute("data-label", card.label);
+      button.setAttribute("aria-pressed", "false");
+      button.setAttribute("aria-label", card.label + ", face down");
+      var face = document.createElement("span");
+      face.className = "face";
+      face.setAttribute("aria-hidden", "true");
+      face.hidden = true;
+      face.textContent = card.icon;
+      button.appendChild(face);
+      button.addEventListener("click", function () { choose(button); });
+      grid.appendChild(button);
+    });
+    announce();
+  }
+
+  function choose(button) {
+    if (lock || button.classList.contains("matched") || button.getAttribute("aria-pressed") === "true") return;
+    flip(button, true);
+    open.push(button);
+    if (open.length < 2) return;
+    moves += 1;
+    var a = open[0];
+    var b = open[1];
+    open = [];
+    if (a.getAttribute("data-id") === b.getAttribute("data-id")) {
+      a.classList.add("matched");
+      b.classList.add("matched");
+      matched += 1;
+      announce();
+      return;
+    }
+    lock = true;
+    window.setTimeout(function () {
+      flip(a, false);
+      flip(b, false);
+      lock = false;
+      announce();
+    }, 700);
+  }
+
+  document.getElementById("memory-reset").addEventListener("click", build);
+  build();
+})();
+</script>

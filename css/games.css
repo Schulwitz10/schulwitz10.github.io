@@ -1,0 +1,49 @@
+.game-panel { max-width: 720px; }
+.memory-grid, .find-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+  margin: 1rem 0;
+}
+.memory-grid button, .find-grid button, .roll {
+  min-height: 72px;
+  min-width: 44px;
+  border-radius: 16px;
+  border: 3px solid #0c6eab;
+  background: #d7f0ff;
+  font: inherit;
+  font-weight: 800;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+.memory-grid button[aria-pressed="true"], .memory-grid button.matched {
+  background: #fff;
+}
+.memory-grid button.matched { border-color: #0f6b48; }
+.find-grid button.found { background: #fff3c4; border-color: #8a5a00; }
+.scramble {
+  font-family: "Fredoka", "Nunito", sans-serif;
+  font-size: 2rem;
+  letter-spacing: 0.15em;
+  margin: 0.5rem 0 1rem;
+}
+.game-panel input[type="text"] {
+  font-size: 1.25rem;
+  min-height: 52px;
+}
+.story-result {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+.story-result p {
+  background: #fff;
+  border-radius: 16px;
+  padding: 0.8rem 1rem;
+  border: 3px solid #ffe566;
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .memory-grid, .find-grid { grid-template-columns: repeat(3, 1fr); }
+  .memory-grid button, .find-grid button { min-height: 64px; font-size: 1.35rem; }
+}

@@ -1,0 +1,73 @@
+---
+layout: page
+title: Word scramble
+description: Unscramble words from Mighty Mike Tales. No account and no tracking.
+active: activities
+permalink: /activities/games/words/
+extra_css: /css/games.css
+---
+<main id="main" class="page">
+  <div class="wrap game-panel">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/activities/">Fun &amp; Activities</a></li><li aria-current="page">Word scramble</li></ol></nav>
+    <h1>Word scramble</h1>
+    <p>Put the letters back in order. Type your guess, then press Check.</p>
+    <p class="scramble" id="scramble" aria-hidden="true"></p>
+    <p id="word-status" aria-live="polite">A new word is ready.</p>
+    <form id="word-form">
+      <div class="field">
+        <label for="guess">Your word</label>
+        <input id="guess" name="guess" type="text" autocomplete="off" autocapitalize="characters">
+      </div>
+      <div class="cta-row">
+        <button class="btn" type="submit">Check</button>
+        <button class="btn btn-secondary" type="button" id="new-word">New word</button>
+      </div>
+    </form>
+  </div>
+</main>
+<script>
+(function () {
+  var words = ["BIRDIE", "ROCCO", "BRAVE", "RHYME", "FAMILY", "FOREST", "BROTHER", "KIND"];
+  var answer = "";
+  var shown = document.getElementById("scramble");
+  var status = document.getElementById("word-status");
+  var input = document.getElementById("guess");
+
+  function mix(word) {
+    var letters = word.split("");
+    var out = word;
+    var guard = 0;
+    while (out === word && guard < 8) {
+      for (var i = letters.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = letters[i];
+        letters[i] = letters[j];
+        letters[j] = tmp;
+      }
+      out = letters.join("");
+      guard += 1;
+    }
+    return out;
+  }
+
+  function next() {
+    answer = words[Math.floor(Math.random() * words.length)];
+    shown.textContent = mix(answer);
+    input.value = "";
+    status.textContent = "Unscramble " + answer.length + " letters.";
+    input.focus();
+  }
+
+  document.getElementById("word-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var guess = input.value.trim().toUpperCase();
+    if (guess === answer) {
+      status.textContent = "Yes. The word is " + answer + ".";
+    } else {
+      status.textContent = "Not yet. Try again.";
+    }
+  });
+  document.getElementById("new-word").addEventListener("click", next);
+  next();
+})();
+</script>
