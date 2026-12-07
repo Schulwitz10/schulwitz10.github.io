@@ -400,6 +400,14 @@ a:hover { color: var(--berry); }
 .card-night { background: #f4f6ff; border-color: #9aa8e8; box-shadow: 0 8px 0 #d5dbf6; }
 .card-peach { background: #fff6ee; border-color: #f0b48a; box-shadow: 0 8px 0 #f8d7bc; }
 .card-lilac { background: #f8f3ff; border-color: #c9b3ef; box-shadow: 0 8px 0 #e4d8f8; }
+.card-blush { background: #fff6f4; border-color: #e7a3b0; box-shadow: 0 8px 0 #f6d0d8; }
+
+.card-blush .cover-frame { background: linear-gradient(#fff1ea, #f8d9cc); }
+
+.hero-feature.hero-blush {
+  border-color: #e7a3b0;
+  box-shadow: 0 10px 0 #f6d0d8;
+}
 
 .card-sky .cover-frame { background: linear-gradient(#d7f1ff, #b9e3fb); }
 .card-meadow .cover-frame { background: linear-gradient(#e7f8df, #c6efb8); }
@@ -558,6 +566,8 @@ a:hover { color: var(--berry); }
 .tile-meadow .tile-icon { color: #145c2c; }
 .tile-coral { background: #ffe0d6; border-color: #e07a68; box-shadow: 0 8px 0 #f3c2b6; }
 .tile-coral .tile-icon { color: #8a2618; }
+.tile-blush { background: #ffe4ea; border-color: #e7a3b0; box-shadow: 0 8px 0 #f6d0d8; }
+.tile-blush .tile-icon { color: #8a3048; }
 .tile-night { background: #e4e9ff; border-color: #7d8ed4; box-shadow: 0 8px 0 #c9d2f4; }
 .tile-night .tile-icon { color: #24316e; }
 

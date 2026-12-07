@@ -16,4 +16,6 @@ GitHub Pages serves this repository at the domain in `CNAME` (`www.mightymiketal
 
 Old addresses (`books.html`, `coloring.html`, `contact.html`, `stories.html`, `blog.html`, `signup.html`, and the original story filenames) redirect to the new pages.
 
-Buy links, ISBNs, and prices are only shown when they are already known. Missing covers and store links are marked in the HTML with `TODO` comments.
+Buy links, ISBNs, and prices are only shown when they are already known.
+
+To add a book or a coloring page, follow [ADDING-BOOKS.md](ADDING-BOOKS.md). The lists are `_data/books.yml` and `_data/activities.yml`.

@@ -1,0 +1,185 @@
+{% assign book = nil %}
+{% assign slug = page.slug | default: page.name | remove: ".md" %}
+{% for item in site.data.books %}
+  {% if item.slug == slug %}{% assign book = item %}{% endif %}
+{% endfor %}
+{% assign anchor = book.anchor | default: book.slug %}
+{% assign has_buy = false %}
+{% for edition in book.editions %}
+  {% if edition.url %}{% assign has_buy = true %}{% endif %}
+{% endfor %}
+{% if book.cover %}
+  {% assign og_image = site.url | append: book.cover %}
+{% else %}
+  {% assign og_image = site.url | append: "/assets/og.jpg" %}
+{% endif %}
+{% assign page_url = site.url | append: "/books/" | append: book.slug | append: "/" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ book.title }} | Mighty Mike Tales</title>
+  <meta name="description" content="{{ book.description }}">
+  <link rel="canonical" href="{{ page_url }}">
+  <meta property="og:type" content="book">
+  <meta property="og:site_name" content="Mighty Mike Tales">
+  <meta property="og:title" content="{{ book.title }} | Mighty Mike Tales">
+  <meta property="og:description" content="{{ book.description }}">
+  <meta property="og:url" content="{{ page_url }}">
+  <meta property="og:image" content="{{ og_image }}">
+  <meta property="og:image:alt" content="{{ book.cover_alt | default: book.title }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ book.title }} | Mighty Mike Tales">
+  <meta name="twitter:description" content="{{ book.description }}">
+  <meta name="twitter:image" content="{{ og_image }}">
+  <meta name="theme-color" content="#fff8ee">
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    "name": {{ book.title | jsonify }},
+    "author": {"@type": "Person", "name": "Michael Schulwitz Jr."},
+    "url": {{ page_url | jsonify }},
+    "description": {{ book.description | jsonify }},
+    "inLanguage": "en"
+    {% if book.cover %},"image": {{ og_image | jsonify }}{% endif %}
+    {% if book.editions %},
+    "workExample": [
+      {% for edition in book.editions %}
+      {
+        "@type": "Book"
+        {% if edition.schema_format %},"bookFormat": {{ edition.schema_format | prepend: "https://schema.org/" | jsonify }}{% endif %}
+        {% if edition.isbn %},"isbn": {{ edition.isbn | jsonify }}{% endif %}
+        {% if edition.url %},"url": {{ edition.url | jsonify }}{% endif %}
+        {% if edition.price %},
+        "offers": {
+          "@type": "Offer",
+          "price": {{ edition.price | remove: "$" | jsonify }},
+          "priceCurrency": "USD"
+          {% if edition.url %},"url": {{ edition.url | jsonify }}{% endif %}
+        }
+        {% endif %}
+      }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+    {% endif %}
+  }
+  </script>
+</head>
+<body>
+  {% include header.html active="books" %}
+  <main id="main" class="page">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/books/">Books</a></li>
+          <li aria-current="page">{{ book.title }}</li>
+        </ol>
+      </nav>
+      <article class="book-hero">
+        <div class="cover-frame">
+          {% if book.cover %}
+            <img src="{{ book.cover }}" width="{{ book.cover_width | default: 800 }}" height="{{ book.cover_height | default: 800 }}" alt="{{ book.cover_alt }}">
+          {% else %}
+            {% comment %}TODO: add a cover for {{ book.title }} in _data/books.yml.{% endcomment %}
+            <div class="cover-soon {{ book.placeholder_class }}"><span>Cover coming soon</span><strong>{{ book.title }}</strong></div>
+          {% endif %}
+        </div>
+        <div>
+          <div class="kicker-row">
+            {% if book.badge %}<span class="chip {{ book.badge_class }}">{{ book.badge }}</span>{% endif %}
+            {% if book.format %}<span class="chip chip-sage">{{ book.format }}</span>{% endif %}
+          </div>
+          <h1>{{ book.title }}</h1>
+          <p class="lede">{{ book.summary }}</p>
+          <dl class="facts">
+            <dt>Author</dt><dd>Michael Schulwitz Jr.</dd>
+            {% if book.age %}
+              <dt>Ages</dt><dd>{{ book.age }}</dd>
+            {% endif %}
+            {% for edition in book.editions %}
+              {% if edition.format == "ISBN" %}
+                <dt>ISBN</dt><dd>{{ edition.isbn }}</dd>
+              {% else %}
+                <dt>{{ edition.format }}</dt>
+                <dd>{% if edition.price %}{{ edition.price }}{% endif %}{% if edition.isbn %}{% if edition.price %} · {% endif %}ISBN {{ edition.isbn }}{% endif %}{% if edition.asin %}{% if edition.price or edition.isbn %} · {% endif %}ASIN {{ edition.asin }}{% endif %}</dd>
+              {% endif %}
+            {% endfor %}
+            {% if book.asin %}
+              <dt>Amazon</dt><dd>ASIN {{ book.asin }}</dd>
+            {% endif %}
+          </dl>
+          {% if has_buy %}
+            <div class="buy-row">
+              {% for edition in book.editions %}
+                {% if edition.url %}
+                  <a class="btn {% if forloop.index > 1 %}btn-secondary{% endif %}" href="{{ edition.url }}" target="_blank" rel="noopener noreferrer">{% if edition.price %}{{ edition.format }} · {{ edition.price }}{% else %}Buy on {{ edition.store | default: "Amazon" }}{% endif %}<span class="sr-only"> (opens in a new tab)</span></a>
+                {% endif %}
+              {% endfor %}
+              {% if book.read_along %}
+                <a class="btn btn-secondary" href="/activities/read-along/#{{ anchor }}">Read-along ideas</a>
+              {% endif %}
+            </div>
+          {% else %}
+            {% comment %}TODO: {{ book.title }} buy links are unknown. Add real urls. Do not invent them.{% endcomment %}
+            <div class="placeholder">
+              <h2>Buy link coming soon</h2>
+              <p>There is no Amazon, Barnes &amp; Noble, or Bookshop link on file for this title. Nothing is shown here until a real link is added.</p>
+            </div>
+          {% endif %}
+          {% if book.retailer_note %}
+            <p class="note">{{ book.retailer_note }}</p>
+          {% endif %}
+        </div>
+      </article>
+      <div class="prose">
+        {% if book.about %}
+          <h2>About this book</h2>
+          {% for paragraph in book.about %}
+            <p>{{ paragraph }}</p>
+          {% endfor %}
+        {% endif %}
+        {% if book.gift %}
+          <p>{{ book.gift }}</p>
+        {% endif %}
+        {% if book.read_together %}
+          <h2>Read it together</h2>
+          <ul>
+            {% for tip in book.read_together %}
+              <li>{{ tip }}</li>
+            {% endfor %}
+          </ul>
+          {% if book.read_along %}
+            <p><a href="/activities/read-along/#{{ anchor }}">Print the {{ book.title }} read-along sheet</a></p>
+          {% endif %}
+        {% endif %}
+        <h2>Activities</h2>
+        {% assign sheets = 0 %}
+        {% for group in site.data.activities %}
+          {% if group.book == book.slug %}
+            {% assign sheets = group.pages.size %}
+          {% endif %}
+        {% endfor %}
+        {% if sheets > 0 %}
+          <p><a class="btn" href="/activities/#{{ anchor }}">Coloring pages</a></p>
+        {% else %}
+          <div class="placeholder">
+            <h3>Coloring page coming soon</h3>
+            <p>{{ book.activity_placeholder | default: "A printable for this book has not been added yet." }}</p>
+            {% comment %}TODO: add a coloring page for {{ book.title }} in _data/activities.yml.{% endcomment %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </main>
+  {% include footer.html %}
+</body>
+</html>

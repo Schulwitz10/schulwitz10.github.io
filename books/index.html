@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -53,63 +55,12 @@
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Books</li></ol></nav>
       <p class="eyebrow">The catalog</p>
       <h1>Books</h1>
-      <p class="lede">Five stories to read together. Three are ready to take home. Covers and store links for the other two are still on the way.</p>
-      <!-- TODO: Add Barnes & Noble and Bookshop URLs for every title when Michael supplies them. Do not invent retailer links, ISBNs, or prices. -->
+      <p class="lede">Five stories to read together. If a cover or a store link is still missing, the card says so.</p>
+      <!-- TODO: Add Barnes & Noble and Bookshop URLs in _data/books.yml when Michael supplies them. Do not invent retailer links, ISBNs, or prices. -->
       <div class="book-grid" style="margin-top:1.6rem">
-        <article class="book-card card-sky">
-          <a class="cover-frame" href="/books/little-brother/" aria-label="Little Brother">
-            <img src="/assets/covers/little-brother.jpg" width="900" height="900" alt="Cover of Little Brother: two smiling brothers flex and jump on a bright blue background">
-          </a>
-          <div class="kicker-row"><span class="chip">New</span></div>
-          <h2><a href="/books/little-brother/">Little Brother</a></h2>
-          <p class="meta">Picture book · ISBN 9798183014723</p>
-          <p>He tickles. He copies. He jumps off the couch. A funny read-aloud poem about life with a little brother.</p>
-          <div class="card-actions">
-            <a class="btn" href="https://www.amazon.com/dp/B0HPX4CRNV" target="_blank" rel="noopener noreferrer">Buy on Amazon<span class="sr-only"> (opens in a new tab)</span></a>
-            <a class="btn btn-secondary" href="/books/little-brother/">Details</a>
-          </div>
-        </article>
-        <article class="book-card card-meadow">
-          <a class="cover-frame" href="/books/birdie-birdie-in-the-sky/" aria-label="Birdie Birdie in the Sky">
-            <img src="/assets/covers/birdie.jpg" width="900" height="900" alt="Cover of Birdie Birdie in the Sky: a smiling girl reaches toward a yellow bird in a sunny meadow">
-          </a>
-          <div class="kicker-row"><span class="chip chip-sage">Remastered</span></div>
-          <h2><a href="/books/birdie-birdie-in-the-sky/">Birdie Birdie in the Sky</a></h2>
-          <p class="meta">Picture book · Paperback $9.99 · Hardcover $19.99</p>
-          <p>A silly, fun rhyming story about a joyful girl and a plump yellow bird on a sky-high adventure.</p>
-          <div class="card-actions">
-            <a class="btn" href="https://www.amazon.com/dp/B0F57G7DL1" target="_blank" rel="noopener noreferrer">Paperback · $9.99<span class="sr-only"> (opens in a new tab)</span></a>
-            <a class="btn btn-secondary" href="https://www.amazon.com/dp/B0HQBD368J" target="_blank" rel="noopener noreferrer">Hardcover · $19.99<span class="sr-only"> (opens in a new tab)</span></a>
-          </div>
-        </article>
-        <article class="book-card card-night">
-          <a class="cover-frame" href="/books/roccos-spooky-adventure/" aria-label="Rocco’s Spooky Adventure">
-            <img src="/assets/covers/rocco.jpg" width="900" height="1118" alt="Cover of Rocco’s Spooky Adventure: a smiling raccoon sits in a moonlit forest">
-          </a>
-          <h2><a href="/books/roccos-spooky-adventure/">Rocco’s Spooky Adventure</a></h2>
-          <p class="meta">Picture book</p>
-          <p>A brave little raccoon gets lost in the woods and discovers that fear can lead to friendship and courage.</p>
-          <div class="card-actions">
-            <a class="btn" href="https://www.amazon.com/dp/B0D7SN7BTL" target="_blank" rel="noopener noreferrer">Buy on Amazon<span class="sr-only"> (opens in a new tab)</span></a>
-            <a class="btn btn-secondary" href="/books/roccos-spooky-adventure/">Details</a>
-          </div>
-        </article>
-        <article class="book-card card-peach">
-          <!-- TODO: Reach One! — cover image, blurb, age range, ISBN, Amazon / Barnes & Noble / Bookshop URLs. -->
-          <div class="cover-frame"><div class="cover-soon"><span>Cover coming soon</span><strong>Reach One!</strong></div></div>
-          <div class="kicker-row"><span class="chip chip-quiet">Details coming</span></div>
-          <h2><a href="/books/reach-one/">Reach One!</a></h2>
-          <p>Cover, description, age range, and buy links are not on file yet.</p>
-          <div class="card-actions"><a class="btn btn-secondary" href="/books/reach-one/">Book page</a></div>
-        </article>
-        <article class="book-card card-lilac">
-          <!-- TODO: I Love Every Version of You — cover image, blurb, age range, ISBN, Amazon / Barnes & Noble / Bookshop URLs. -->
-          <div class="cover-frame"><div class="cover-soon sage"><span>Cover coming soon</span><strong>I Love Every Version of You</strong></div></div>
-          <div class="kicker-row"><span class="chip chip-quiet">Details coming</span></div>
-          <h2><a href="/books/i-love-every-version-of-you/">I Love Every Version of You</a></h2>
-          <p>Cover, description, age range, and buy links are not on file yet.</p>
-          <div class="card-actions"><a class="btn btn-secondary" href="/books/i-love-every-version-of-you/">Book page</a></div>
-        </article>
+        {% for book in site.data.books %}
+          {% include book-card.html book=book heading="h2" details=true %}
+        {% endfor %}
       </div>
       <p class="note" style="margin-top:1.4rem">Other stores, including Barnes &amp; Noble and Bookshop, are not linked yet. Bookmark and sticker extras are on the <a href="https://www.etsy.com/shop/MightyMikeTales" target="_blank" rel="noopener noreferrer">Etsy shop</a>.</p>
     </div>

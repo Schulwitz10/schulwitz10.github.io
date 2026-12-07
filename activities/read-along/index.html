@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -56,79 +58,33 @@
       <p class="lede">Short prompts for home, a classroom, or a library. They follow what each published book is about. Use the button to print this page.</p>
       <p class="no-print"><button class="btn btn-secondary" type="button" data-print>Print this page</button></p>
 
-      <section class="readalong" id="little-brother">
-        <h2>Little Brother</h2>
-        <p>A funny poem about a giggly, messy little brother: tickling, copying, and jumping off the couch.</p>
-        <h3>Before</h3>
-        <ul>
-          <li>Look at the cover. What do you think these two are about to do?</li>
-        </ul>
-        <h3>While you read</h3>
-        <ul>
-          <li>Read it once for the jokes, then again so kids can join any line that repeats.</li>
-          <li>Pause on the tickling, the copying, and the jump, and let the room laugh.</li>
-        </ul>
-        <h3>After</h3>
-        <ul>
-          <li>The big brother feels two things at once. Ask: when has someone you love been both funny and a handful?</li>
-          <li>Who is your “little” person: a brother, sister, cousin, or friend? What is one kind thing you could do for them today?</li>
-          <li>Draw the silliest jump you can imagine.</li>
-        </ul>
+      {% for book in site.data.books %}
+      {% assign anchor = book.anchor | default: book.slug %}
+      <section class="readalong" id="{{ anchor }}">
+        <h2>{{ book.title }}</h2>
+        {% if book.read_along %}
+          <p>{{ book.read_along.intro }}</p>
+          {% if book.read_along.before %}
+            <h3>Before</h3>
+            <ul>{% for item in book.read_along.before %}<li>{{ item }}</li>{% endfor %}</ul>
+          {% endif %}
+          {% if book.read_along.during %}
+            <h3>While you read</h3>
+            <ul>{% for item in book.read_along.during %}<li>{{ item }}</li>{% endfor %}</ul>
+          {% endif %}
+          {% if book.read_along.after %}
+            <h3>After</h3>
+            <ul>{% for item in book.read_along.after %}<li>{{ item }}</li>{% endfor %}</ul>
+          {% endif %}
+        {% else %}
+          <div class="placeholder">
+            <h3>Read-along coming soon</h3>
+            <p>This sheet needs a real description of the book before questions are written.</p>
+            {% comment %}TODO: {{ book.title }} read-along once a blurb exists. Add it under read_along in _data/books.yml.{% endcomment %}
+          </div>
+        {% endif %}
       </section>
-
-      <section class="readalong" id="birdie">
-        <h2>Birdie Birdie in the Sky</h2>
-        <p>A rhyming story about a joyful girl and a plump yellow bird.</p>
-        <h3>Before</h3>
-        <ul>
-          <li>Look at the cover. What might the girl and the bird do together?</li>
-        </ul>
-        <h3>While you read</h3>
-        <ul>
-          <li>Tap when you hear words that rhyme. On a second reading, pause and let kids guess the rhyme.</li>
-        </ul>
-        <h3>After</h3>
-        <ul>
-          <li>Look outside. How many birds can you find, and what colors are they?</li>
-          <li>Color a <a href="/activities/#birdie">Birdie page</a> and tell someone the story of your picture.</li>
-        </ul>
-      </section>
-
-      <section class="readalong" id="rocco">
-        <h2>Rocco’s Spooky Adventure</h2>
-        <p>A little raccoon gets lost in the woods. Fear leads him toward friendship and courage.</p>
-        <h3>Before</h3>
-        <ul>
-          <li>What could feel spooky about the woods? What could feel friendly?</li>
-        </ul>
-        <h3>While you read</h3>
-        <ul>
-          <li>When Rocco seems nervous, ask what he might do next before you turn the page.</li>
-        </ul>
-        <h3>After</h3>
-        <ul>
-          <li>When was Rocco brave? When have you felt nervous and kept going? Who helped you?</li>
-          <li>Color <a href="/activities/#rocco">Rocco’s page</a>. Leave some of the forest dark, or fill it with light.</li>
-        </ul>
-      </section>
-
-      <section class="readalong" id="reach-one">
-        <h2>Reach One!</h2>
-        <div class="placeholder">
-          <h3>Read-along coming soon</h3>
-          <p>This sheet needs a real description of the book before questions are written.</p>
-          <!-- TODO: Reach One! read-along once a blurb exists. -->
-        </div>
-      </section>
-
-      <section class="readalong" id="i-love-every-version-of-you">
-        <h2>I Love Every Version of You</h2>
-        <div class="placeholder">
-          <h3>Read-along coming soon</h3>
-          <p>This sheet needs a real description of the book before questions are written.</p>
-          <!-- TODO: I Love Every Version of You read-along once a blurb exists. -->
-        </div>
-      </section>
+      {% endfor %}
     </div>
   </main>
 

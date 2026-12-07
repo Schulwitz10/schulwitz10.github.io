@@ -1,0 +1,185 @@
+# Books on mightymiketales.com.
+# To add or change a book, follow ADDING-BOOKS.md.
+# Leave a line off when you do not know it. Do not guess a link, ISBN, or price.
+
+- slug: i-love-every-version-of-you
+  title: I Love Every Version of You
+  featured: true
+  badge: New
+  card: blush
+  format: Rhyming picture book
+  # age: leave this off until you know the age range
+  description: "A rhyming picture book by Michael Schulwitz Jr. A father loves his daughter through every season of her life. Paperback $12.99 and hardcover $22.99."
+  summary: "A love letter from a father to his daughter. From her very first steps to her first day of school, to grown-up talks, her wedding dance, and one day becoming a mother herself, this rhyming picture book walks beside a little girl through every season of her life. Through it all, one thing never changes: Daddy loves every version of her."
+  card_blurb: "A rhyming love letter from a father to his daughter, through every season of her life."
+  about:
+    - "Written for my two daughters, inspired by my oldest."
+  gift: "A welcome gift for a daughter, granddaughter, or a dad-to-be."
+  cover: /assets/covers/i-love-every-version-of-you.jpg
+  cover_alt: "Cover of I Love Every Version of You by Michael Schulwitz Jr.: a father dances with a little girl in a pink dress, while a bride and groom dance under string lights"
+  cover_width: 800
+  cover_height: 800
+  asin: B0HTYH58P6
+  editions:
+    - format: Paperback
+      schema_format: Paperback
+      price: "$12.99"
+      isbn: "979-8-1682-0186-5"
+      store: Amazon
+      url: https://www.amazon.com/dp/B0HTYH58P6
+    - format: Hardcover
+      schema_format: Hardcover
+      price: "$22.99"
+      isbn: "979-8-1682-0195-7"
+      store: Amazon
+      url: https://www.amazon.com/dp/B0HTYH58P6
+  retailer_note: "Paperback and hardcover are both on the Amazon page above. Barnes & Noble and Bookshop links are not on file yet."
+  read_together:
+    - "Look at the cover before you start. A father and a little girl are dancing. What do you think this story is about?"
+    - "The book rhymes. Tap when you hear words that sound alike."
+    - "It walks through a whole life: first steps, the first day of school, grown-up talks, and a wedding dance. Which moment felt the most loving?"
+    - "Who loves you through every version of you?"
+  read_along:
+    intro: "A rhyming picture book about a father who loves his daughter through every season of her life."
+    before:
+      - "Look at the cover. Who is dancing, and how can you tell they are happy?"
+    during:
+      - "Tap when a rhyme lands. On a second reading, pause and let kids guess the rhyme."
+      - "Notice the seasons of a life as you go: first steps, school, grown-up talks, a wedding dance."
+    after:
+      - "What never changes in the story?"
+      - "Who loves you in every version of you? Draw one picture of a little you and one picture of you now."
+  activity_placeholder: "A coloring page for this book has not been added yet. The read-along sheet is ready to print."
+
+- slug: little-brother
+  title: Little Brother
+  card: sky
+  format: Picture book
+  description: "Little Brother by Michael Schulwitz Jr. is a funny read-aloud picture book. ISBN 9798183014723. Buy it on Amazon."
+  summary: "He tickles. He copies. He jumps off the couch. Life with a little brother can be giggly, messy, and a little bit wild."
+  card_blurb: "A big brother tells the truth about tickles, copies, and couch-jumping."
+  about:
+    - "In this funny read-aloud poem, a big brother tells it like it is: the tickling, the copying, the trouble, and the tizzy."
+    - "Michael Schulwitz Jr. wrote “Little Brother” in fourth grade, about his little brother Mitchell. The poem won a poetry competition, and years later it became this picture book."
+  cover: /assets/covers/little-brother.jpg
+  cover_alt: "Cover of Little Brother by Michael Schulwitz Jr.: two smiling brothers flex and jump on a bright blue background with colorful confetti"
+  cover_width: 900
+  cover_height: 900
+  isbn: "9798183014723"
+  asin: B0HPX4CRNV
+  editions:
+    - format: ISBN
+      isbn: "9798183014723"
+      store: Amazon
+      url: https://www.amazon.com/dp/B0HPX4CRNV
+  retailer_note: "Barnes & Noble and Bookshop links are not on file yet."
+  read_together:
+    - "Read it twice. The second time, invite kids to join any line that repeats."
+    - "Pause on the silly parts and let the room react before you turn the page."
+    - "Ask who their “little” person is: a brother, sister, cousin, or friend. What is one kind thing they could do for that person today?"
+  read_along:
+    intro: "A funny poem about a giggly, messy little brother: tickling, copying, and jumping off the couch."
+    before:
+      - "Look at the cover. What do you think these two are about to do?"
+    during:
+      - "Read it once for the jokes, then again so kids can join any line that repeats."
+      - "Pause on the tickling, the copying, and the jump, and let the room laugh."
+    after:
+      - "The big brother feels two things at once. Ask: when has someone you love been both funny and a handful?"
+      - "Who is your “little” person: a brother, sister, cousin, or friend? What is one kind thing you could do for them today?"
+      - "Draw the silliest jump you can imagine."
+  activity_placeholder: "There is no Little Brother coloring page or activity sheet in the library yet. The read-along ideas are ready to use."
+
+- slug: birdie-birdie-in-the-sky
+  title: Birdie Birdie in the Sky
+  anchor: birdie
+  badge: Remastered
+  badge_class: chip-sage
+  card: meadow
+  format: Picture book
+  description: "Birdie Birdie in the Sky by Michael Schulwitz Jr., remastered. Paperback $9.99 and hardcover $19.99 on Amazon, plus free coloring pages."
+  summary: "A silly, fun rhyming story about a joyful girl and a plump yellow bird on a whimsical sky-high adventure."
+  card_blurb: "A rhyming story about a joyful girl and a plump yellow bird."
+  about:
+    - "Birdie Birdie in the Sky is a rhyming picture book for reading aloud. The remastered edition is available in paperback and hardcover."
+  cover: /assets/covers/birdie.jpg
+  cover_alt: "Cover of Birdie Birdie in the Sky by Michael Schulwitz Jr.: a smiling girl with curly hair reaches toward a yellow bird in a sunny meadow"
+  cover_width: 900
+  cover_height: 900
+  editions:
+    - format: Paperback
+      schema_format: Paperback
+      price: "$9.99"
+      asin: B0F57G7DL1
+      store: Amazon
+      url: https://www.amazon.com/dp/B0F57G7DL1
+    - format: Hardcover
+      schema_format: Hardcover
+      price: "$19.99"
+      asin: B0HQBD368J
+      store: Amazon
+      url: https://www.amazon.com/dp/B0HQBD368J
+  retailer_note: "Barnes & Noble and Bookshop links are not on file yet."
+  read_together:
+    - "Tap or snap when a rhyme lands, then invite kids to guess the next one."
+    - "Look at the cover before you start. What might a girl and a yellow bird do together?"
+    - "Afterward, look out a window or step outside. How many birds can you spot, and what colors are they?"
+  read_along:
+    intro: "A rhyming story about a joyful girl and a plump yellow bird."
+    before:
+      - "Look at the cover. What might the girl and the bird do together?"
+    during:
+      - "Tap when you hear words that rhyme. On a second reading, pause and let kids guess the rhyme."
+    after:
+      - "Look outside. How many birds can you find, and what colors are they?"
+      - "Color a Birdie page and tell someone the story of your picture."
+  activity_placeholder: "Coloring pages for Birdie are on the activities page."
+
+- slug: roccos-spooky-adventure
+  title: "Rocco’s Spooky Adventure"
+  anchor: rocco
+  card: night
+  format: Picture book
+  description: "Rocco’s Spooky Adventure by Michael Schulwitz Jr. A little raccoon gets lost in the woods and finds friendship and courage. Buy it on Amazon and print a free coloring page."
+  summary: "A brave little raccoon gets lost in the woods and discovers that fear can lead to friendship and courage."
+  card_blurb: "A little raccoon gets lost in the woods and finds courage and a friend."
+  about:
+    - "Rocco starts scared and still finds a way through the woods. It is a read-aloud about courage: feeling fear, and finding a friend anyway."
+  cover: /assets/covers/rocco.jpg
+  cover_alt: "Cover of Rocco’s Spooky Adventure by Michael Schulwitz Jr.: a smiling raccoon sits among dark trees"
+  cover_width: 900
+  cover_height: 1118
+  editions:
+    - format: Amazon
+      store: Amazon
+      asin: B0D7SN7BTL
+      url: https://www.amazon.com/dp/B0D7SN7BTL
+  retailer_note: "A price, ISBN, and other store links are not on file yet."
+  read_together:
+    - "Before you open the book, ask what could feel spooky about the woods, and what could feel friendly."
+    - "Afterward, ask when Rocco was brave, and when a child has felt nervous and kept going."
+    - "Color the Rocco page and decide which parts of the forest stay dark."
+  read_along:
+    intro: "A little raccoon gets lost in the woods. Fear leads him toward friendship and courage."
+    before:
+      - "What could feel spooky about the woods? What could feel friendly?"
+    during:
+      - "When Rocco seems nervous, ask what he might do next before you turn the page."
+    after:
+      - "When was Rocco brave? When have you felt nervous and kept going? Who helped you?"
+      - "Color Rocco’s page. Leave some of the forest dark, or fill it with light."
+  activity_placeholder: "The Color Rocco page is on the activities page."
+
+- slug: reach-one
+  title: "Reach One!"
+  card: peach
+  badge: "Details coming"
+  badge_class: chip-quiet
+  format: "Children’s book"
+  description: "Reach One! by Michael Schulwitz Jr. Cover, description, and store links will be added when they are available."
+  summary: "A children’s book by Michael Schulwitz Jr. The cover, description, age range, and store links are not on this site yet."
+  card_blurb: "Cover, description, age range, and buy links are not on file yet."
+  # cover: add the path after you drop the image in assets/covers/
+  # age: leave off until you know it
+  # editions: add a block with url, isbn, and price only when you have the real ones
+  activity_placeholder: "Coloring pages and a read-along for Reach One! will go here when the files and a book description are ready."

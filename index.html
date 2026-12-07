@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -57,36 +59,14 @@
       "@type": "ItemList",
       "name": "Books by Michael Schulwitz Jr.",
       "itemListElement": [
+        {% for book in site.data.books %}
         {
           "@type": "ListItem",
-          "position": 1,
-          "name": "Little Brother",
-          "url": "https://www.mightymiketales.com/books/little-brother/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Birdie Birdie in the Sky",
-          "url": "https://www.mightymiketales.com/books/birdie-birdie-in-the-sky/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Rocco\u2019s Spooky Adventure",
-          "url": "https://www.mightymiketales.com/books/roccos-spooky-adventure/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "name": "Reach One!",
-          "url": "https://www.mightymiketales.com/books/reach-one/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 5,
-          "name": "I Love Every Version of You",
-          "url": "https://www.mightymiketales.com/books/i-love-every-version-of-you/"
-        }
+          "position": {{ forloop.index }},
+          "name": {{ book.title | jsonify }},
+          "url": "https://www.mightymiketales.com/books/{{ book.slug }}/"
+        }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
       ]
     }
   ]
@@ -132,19 +112,7 @@
           <li><a href="https://www.dadsforchrist.org/" target="_blank" rel="noopener noreferrer">Founder of Dads for Christ</a></li>
         </ul>
       </div>
-      <aside class="hero-feature" aria-label="Featured book">
-        <img class="hero-mascot" src="/assets/brand-mark.png" width="88" height="88" alt="Raccoon mascot reading a book">
-        <div class="kicker-row"><span class="chip">New</span></div>
-        <a class="cover-frame" href="/books/little-brother/" aria-label="Little Brother">
-          <img src="/assets/covers/little-brother.jpg" width="900" height="900" alt="Cover of Little Brother: two smiling brothers flex and jump on a bright blue background">
-        </a>
-        <h2>Little Brother</h2>
-        <p>A funny read-aloud poem about a giggly, messy little brother who tickles, copies, and jumps off the couch.</p>
-        <div class="buy-row">
-          <a class="btn" href="https://www.amazon.com/dp/B0HPX4CRNV" target="_blank" rel="noopener noreferrer">Buy on Amazon<span class="sr-only"> (opens in a new tab)</span></a>
-          <a class="btn btn-secondary" href="/books/little-brother/">See the book</a>
-        </div>
-      </aside>
+      {% include featured-book.html %}
     </div>
 
     <div class="wave wave-sky" aria-hidden="true"></div>
@@ -153,61 +121,14 @@
         <div class="section-head">
           <div>
             <h2 id="books-heading">The books</h2>
-            <p>Three titles are ready to buy. Two more are listed, with covers and store links still to come.</p>
+            <p>Every book is listed here. A card says when a cover or a store link is still on the way.</p>
           </div>
           <a class="btn btn-secondary btn-small" href="/books/">All books</a>
         </div>
         <div class="book-grid">
-          <article class="book-card card-sky">
-            <a class="cover-frame" href="/books/little-brother/" aria-label="Little Brother">
-              <img src="/assets/covers/little-brother.jpg" width="900" height="900" alt="" loading="lazy">
-            </a>
-            <div class="kicker-row"><span class="chip">New</span></div>
-            <h3><a href="/books/little-brother/">Little Brother</a></h3>
-            <p class="meta">Picture book · ISBN 9798183014723</p>
-            <p>A big brother tells the truth about tickles, copies, and couch-jumping.</p>
-            <div class="card-actions">
-              <a class="btn btn-small" href="https://www.amazon.com/dp/B0HPX4CRNV" target="_blank" rel="noopener noreferrer">Amazon<span class="sr-only"> (opens in a new tab)</span></a>
-            </div>
-          </article>
-          <article class="book-card card-meadow">
-            <a class="cover-frame" href="/books/birdie-birdie-in-the-sky/" aria-label="Birdie Birdie in the Sky">
-              <img src="/assets/covers/birdie.jpg" width="900" height="900" alt="" loading="lazy">
-            </a>
-            <div class="kicker-row"><span class="chip chip-sage">Remastered</span></div>
-            <h3><a href="/books/birdie-birdie-in-the-sky/">Birdie Birdie in the Sky</a></h3>
-            <p class="meta">Picture book · Paperback $9.99 · Hardcover $19.99</p>
-            <p>A rhyming story about a joyful girl and a plump yellow bird.</p>
-            <div class="card-actions">
-              <a class="btn btn-small" href="https://www.amazon.com/dp/B0F57G7DL1" target="_blank" rel="noopener noreferrer">Paperback<span class="sr-only"> (opens in a new tab)</span></a>
-              <a class="btn btn-small btn-secondary" href="https://www.amazon.com/dp/B0HQBD368J" target="_blank" rel="noopener noreferrer">Hardcover<span class="sr-only"> (opens in a new tab)</span></a>
-            </div>
-          </article>
-          <article class="book-card card-night">
-            <a class="cover-frame" href="/books/roccos-spooky-adventure/" aria-label="Rocco’s Spooky Adventure">
-              <img src="/assets/covers/rocco.jpg" width="900" height="1118" alt="" loading="lazy">
-            </a>
-            <h3><a href="/books/roccos-spooky-adventure/">Rocco’s Spooky Adventure</a></h3>
-            <p class="meta">Picture book</p>
-            <p>A little raccoon gets lost in the woods and finds courage and a friend.</p>
-            <div class="card-actions">
-              <a class="btn btn-small" href="https://www.amazon.com/dp/B0D7SN7BTL" target="_blank" rel="noopener noreferrer">Amazon<span class="sr-only"> (opens in a new tab)</span></a>
-            </div>
-          </article>
-          <article class="book-card card-peach">
-            <!-- TODO: Reach One! needs a cover, blurb, age range, ISBN, and buy links. Do not invent them. -->
-            <div class="cover-frame"><div class="cover-soon"><span>Cover coming soon</span><strong>Reach One!</strong></div></div>
-            <div class="kicker-row"><span class="chip chip-quiet">Details coming</span></div>
-            <h3><a href="/books/reach-one/">Reach One!</a></h3>
-            <p>A Mighty Mike Tales children’s book. The cover, description, and store links are not on file yet.</p>
-          </article>
-          <article class="book-card card-lilac">
-            <!-- TODO: I Love Every Version of You needs a cover, blurb, age range, ISBN, and buy links. Do not invent them. -->
-            <div class="cover-frame"><div class="cover-soon sage"><span>Cover coming soon</span><strong>I Love Every Version of You</strong></div></div>
-            <div class="kicker-row"><span class="chip chip-quiet">Details coming</span></div>
-            <h3><a href="/books/i-love-every-version-of-you/">I Love Every Version of You</a></h3>
-            <p>A Mighty Mike Tales children’s book. The cover, description, and store links are not on file yet.</p>
-          </article>
+          {% for book in site.data.books %}
+            {% include book-card.html book=book compact=true %}
+          {% endfor %}
         </div>
       </div>
     </section>

@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -55,26 +57,13 @@
       <h1>Activities</h1>
       <p class="lede">Color, print, and read along. Pick a book below. Anything still missing is marked.</p>
       <nav class="tile-nav" aria-label="Activity categories">
-        <a class="play-tile tile-meadow" href="#birdie">
-          <span class="tile-icon" aria-hidden="true">✎</span>
-          <h2>Color Birdie</h2>
-          <p>Two pages to print.</p>
-        </a>
-        <a class="play-tile tile-night" href="#rocco">
-          <span class="tile-icon" aria-hidden="true">★</span>
-          <h2>Color Rocco</h2>
-          <p>The woods coloring page.</p>
-        </a>
-        <a class="play-tile tile-sun" href="#raccoon-set">
-          <span class="tile-icon" aria-hidden="true">☺</span>
-          <h2>Raccoon set</h2>
-          <p>Eleven costume pages.</p>
-        </a>
-        <a class="play-tile tile-sky" href="#little-brother">
-          <span class="tile-icon" aria-hidden="true">★</span>
-          <h2>Little Brother</h2>
-          <p>Coloring page coming soon.</p>
-        </a>
+        {% for group in site.data.activities %}
+          <a class="play-tile {{ group.tile_class }}" href="#{{ group.id }}">
+            <span class="tile-icon" aria-hidden="true">{{ group.tile_icon }}</span>
+            <h2>{{ group.tile_title }}</h2>
+            <p>{{ group.tile_text }}</p>
+          </a>
+        {% endfor %}
         <a class="play-tile tile-coral" href="/activities/read-along/">
           <span class="tile-icon" aria-hidden="true">♪</span>
           <h2>Read-along</h2>
@@ -82,112 +71,31 @@
         </a>
       </nav>
 
-      <section class="activity-block" id="birdie" aria-labelledby="birdie-h">
-        <h2 id="birdie-h">Birdie Birdie in the Sky</h2>
-        <p>Two different coloring pages. The PDF is a girl looking up at Birdie. The JPG is Birdie flying through the clouds. <a href="/books/birdie-birdie-in-the-sky/">About the book</a></p>
-        <div class="printable-grid">
-          <a href="/birdie-coloring-page.pdf" download="birdie-coloring-page.pdf">
-            <img src="/assets/previews/birdie-girl.png" width="700" height="1050" alt="Coloring page of a girl looking up at a flying bird outlined with a dashed circle">
-            <span>Download PDF</span>
-          </a>
-          <a href="/birdie-birdie-coloring.jpg" download="birdie-birdie-coloring.jpg">
-            <img src="/assets/previews/birdie-simple.png" width="700" height="1050" alt="Coloring page of a smiling bird flying among clouds, titled Birdie Birdie in the sky">
-            <span>Download JPG</span>
-          </a>
-        </div>
+      {% for group in site.data.activities %}
+      <section class="activity-block" id="{{ group.id }}" aria-labelledby="{{ group.id }}-h">
+        <h2 id="{{ group.id }}-h">{{ group.title }}</h2>
+        <p>{{ group.blurb }}{% if group.book %} <a href="/books/{{ group.book }}/">About the book</a>{% endif %}</p>
+        {% if group.pages.size > 0 %}
+          <div class="printable-grid">
+            {% for sheet in group.pages %}
+              <a href="{{ sheet.file }}" download="{{ sheet.download }}">
+                <img src="{{ sheet.preview }}" width="{{ sheet.width }}" height="{{ sheet.height }}" alt="{{ sheet.alt }}" loading="lazy">
+                <span>{{ sheet.label }}</span>
+              </a>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="placeholder">
+            <h3>{{ group.placeholder_title | default: "Coming soon" }}</h3>
+            <p>{{ group.placeholder }}</p>
+            {% comment %}TODO: add a printable for {{ group.title }} under pages in _data/activities.yml.{% endcomment %}
+          </div>
+        {% endif %}
+        {% if group.read_along_label %}
+          <p><a href="/activities/read-along/#{{ group.id }}">{{ group.read_along_label }}</a></p>
+        {% endif %}
       </section>
-
-      <section class="activity-block" id="rocco" aria-labelledby="rocco-h">
-        <h2 id="rocco-h">Rocco’s Spooky Adventure</h2>
-        <p>This page is labeled for Rocco and shows him in the woods. <a href="/books/roccos-spooky-adventure/">About the book</a></p>
-        <div class="printable-grid">
-          <a href="/rocco-coloring-page.pdf" download="color-rocco.pdf">
-            <img src="/assets/previews/rocco-color.png" width="700" height="1050" alt="Coloring page titled Color Rocco, a raccoon standing on a forest path">
-            <span>Download PDF</span>
-          </a>
-        </div>
-      </section>
-
-      <section class="activity-block" id="raccoon-set" aria-labelledby="raccoon-h">
-        <h2 id="raccoon-h">More raccoon coloring pages</h2>
-        <p>Eleven drawings of a raccoon in different costumes and places, including a pirate ship, a desert, and a firefighter. They were already in the printables folder. Pages 10 and 11 were not linked on the old site. They are not labeled as scenes from a specific book.</p>
-        <div class="printable-grid">
-          
-      <a href="/Page%201.png" download="raccoon-coloring-1.png">
-        <img src="/assets/previews/raccoon-1.png" width="700" height="1050" alt="Raccoon coloring page 1" loading="lazy">
-        <span>Download page 1</span>
-      </a>
-      <a href="/Page%202.png" download="raccoon-coloring-2.png">
-        <img src="/assets/previews/raccoon-2.png" width="700" height="1050" alt="Raccoon coloring page 2" loading="lazy">
-        <span>Download page 2</span>
-      </a>
-      <a href="/Page%203.png" download="raccoon-coloring-3.png">
-        <img src="/assets/previews/raccoon-3.png" width="700" height="1050" alt="Raccoon coloring page 3" loading="lazy">
-        <span>Download page 3</span>
-      </a>
-      <a href="/Page%204.png" download="raccoon-coloring-4.png">
-        <img src="/assets/previews/raccoon-4.png" width="700" height="1050" alt="Raccoon coloring page 4" loading="lazy">
-        <span>Download page 4</span>
-      </a>
-      <a href="/Page%205.png" download="raccoon-coloring-5.png">
-        <img src="/assets/previews/raccoon-5.png" width="700" height="1050" alt="Raccoon coloring page 5" loading="lazy">
-        <span>Download page 5</span>
-      </a>
-      <a href="/Page%206.png" download="raccoon-coloring-6.png">
-        <img src="/assets/previews/raccoon-6.png" width="700" height="1050" alt="Raccoon coloring page 6" loading="lazy">
-        <span>Download page 6</span>
-      </a>
-      <a href="/Page%207.png" download="raccoon-coloring-7.png">
-        <img src="/assets/previews/raccoon-7.png" width="700" height="1050" alt="Raccoon coloring page 7" loading="lazy">
-        <span>Download page 7</span>
-      </a>
-      <a href="/Page%208.png" download="raccoon-coloring-8.png">
-        <img src="/assets/previews/raccoon-8.png" width="700" height="700" alt="Raccoon coloring page 8" loading="lazy">
-        <span>Download page 8</span>
-      </a>
-      <a href="/Page%209.png" download="raccoon-coloring-9.png">
-        <img src="/assets/previews/raccoon-9.png" width="700" height="1050" alt="Raccoon coloring page 9" loading="lazy">
-        <span>Download page 9</span>
-      </a>
-      <a href="/Page%2010.png" download="raccoon-coloring-10.png">
-        <img src="/assets/previews/raccoon-10.png" width="700" height="1050" alt="Raccoon coloring page 10" loading="lazy">
-        <span>Download page 10</span>
-      </a>
-      <a href="/Page%2011.png" download="raccoon-coloring-11.png">
-        <img src="/assets/previews/raccoon-11.png" width="700" height="1050" alt="Raccoon coloring page 11" loading="lazy">
-        <span>Download page 11</span>
-      </a>
-        </div>
-      </section>
-
-      <section class="activity-block" id="little-brother" aria-labelledby="lb-h">
-        <h2 id="lb-h">Little Brother</h2>
-        <p>Read-along ideas are ready. A coloring page is not in the library yet. <a href="/books/little-brother/">About the book</a></p>
-        <div class="placeholder">
-          <h3>Coloring page coming soon</h3>
-          <p>No Little Brother printable file has been added yet.</p>
-          <!-- TODO: Little Brother coloring page and activity sheet. -->
-        </div>
-        <p><a href="/activities/read-along/#little-brother">Little Brother read-along</a></p>
-      </section>
-
-      <section class="activity-block" id="reach-one" aria-labelledby="reach-h">
-        <h2 id="reach-h">Reach One!</h2>
-        <div class="placeholder">
-          <h3>Activities coming soon</h3>
-          <p>Coloring pages, activity sheets, and read-along notes for <em>Reach One!</em> will go here when the files and a book description are ready.</p>
-          <!-- TODO: Reach One! printables and a blurb to base read-along questions on. -->
-        </div>
-      </section>
-
-      <section class="activity-block" id="i-love-every-version-of-you" aria-labelledby="love-h">
-        <h2 id="love-h">I Love Every Version of You</h2>
-        <div class="placeholder">
-          <h3>Activities coming soon</h3>
-          <p>Coloring pages, activity sheets, and read-along notes for <em>I Love Every Version of You</em> will go here when the files and a book description are ready.</p>
-          <!-- TODO: I Love Every Version of You printables and a blurb to base read-along questions on. -->
-        </div>
-      </section>
+      {% endfor %}
     </div>
   </main>
 

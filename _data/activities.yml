@@ -1,0 +1,101 @@
+# Coloring pages and printables.
+# To add a page, follow ADDING-BOOKS.md. Drop the file in printables/ and add one block under pages.
+
+- id: birdie
+  title: Birdie Birdie in the Sky
+  book: birdie-birdie-in-the-sky
+  blurb: "Two different coloring pages. The PDF is a girl looking up at Birdie. The JPG is Birdie flying through the clouds."
+  tile_title: Color Birdie
+  tile_class: tile-meadow
+  tile_icon: "✎"
+  tile_text: Two pages to print.
+  pages:
+    - label: Download PDF
+      file: /birdie-coloring-page.pdf
+      download: birdie-coloring-page.pdf
+      preview: /assets/previews/birdie-girl.png
+      width: 700
+      height: 1050
+      alt: "Coloring page of a girl looking up at a flying bird outlined with a dashed circle"
+    - label: Download JPG
+      file: /birdie-birdie-coloring.jpg
+      download: birdie-birdie-coloring.jpg
+      preview: /assets/previews/birdie-simple.png
+      width: 700
+      height: 1050
+      alt: "Coloring page of a smiling bird flying among clouds, titled Birdie Birdie in the sky"
+
+- id: rocco
+  title: "Rocco’s Spooky Adventure"
+  book: roccos-spooky-adventure
+  blurb: "This page is labeled for Rocco and shows him in the woods."
+  tile_title: Color Rocco
+  tile_class: tile-night
+  tile_icon: "★"
+  tile_text: The woods coloring page.
+  pages:
+    - label: Download PDF
+      file: /rocco-coloring-page.pdf
+      download: color-rocco.pdf
+      preview: /assets/previews/rocco-color.png
+      width: 700
+      height: 1050
+      alt: "Coloring page titled Color Rocco, a raccoon standing on a forest path"
+
+- id: raccoon-set
+  title: More raccoon coloring pages
+  blurb: "Eleven drawings of a raccoon in different costumes and places, including a pirate ship, a desert, and a firefighter. They were already in the printables folder. Pages 10 and 11 were not linked on the old site. They are not labeled as scenes from a specific book."
+  tile_title: Raccoon set
+  tile_class: tile-sun
+  tile_icon: "☺"
+  tile_text: Eleven costume pages.
+  pages:
+    - { label: "Download page 1", file: "/Page%201.png", download: "raccoon-coloring-1.png", preview: "/assets/previews/raccoon-1.png", width: 700, height: 1050, alt: "Raccoon coloring page 1" }
+    - { label: "Download page 2", file: "/Page%202.png", download: "raccoon-coloring-2.png", preview: "/assets/previews/raccoon-2.png", width: 700, height: 1050, alt: "Raccoon coloring page 2" }
+    - { label: "Download page 3", file: "/Page%203.png", download: "raccoon-coloring-3.png", preview: "/assets/previews/raccoon-3.png", width: 700, height: 1050, alt: "Raccoon coloring page 3" }
+    - { label: "Download page 4", file: "/Page%204.png", download: "raccoon-coloring-4.png", preview: "/assets/previews/raccoon-4.png", width: 700, height: 1050, alt: "Raccoon coloring page 4" }
+    - { label: "Download page 5", file: "/Page%205.png", download: "raccoon-coloring-5.png", preview: "/assets/previews/raccoon-5.png", width: 700, height: 1050, alt: "Raccoon coloring page 5" }
+    - { label: "Download page 6", file: "/Page%206.png", download: "raccoon-coloring-6.png", preview: "/assets/previews/raccoon-6.png", width: 700, height: 1050, alt: "Raccoon coloring page 6" }
+    - { label: "Download page 7", file: "/Page%207.png", download: "raccoon-coloring-7.png", preview: "/assets/previews/raccoon-7.png", width: 700, height: 1050, alt: "Raccoon coloring page 7" }
+    - { label: "Download page 8", file: "/Page%208.png", download: "raccoon-coloring-8.png", preview: "/assets/previews/raccoon-8.png", width: 700, height: 700, alt: "Raccoon coloring page 8" }
+    - { label: "Download page 9", file: "/Page%209.png", download: "raccoon-coloring-9.png", preview: "/assets/previews/raccoon-9.png", width: 700, height: 1050, alt: "Raccoon coloring page 9" }
+    - { label: "Download page 10", file: "/Page%2010.png", download: "raccoon-coloring-10.png", preview: "/assets/previews/raccoon-10.png", width: 700, height: 1050, alt: "Raccoon coloring page 10" }
+    - { label: "Download page 11", file: "/Page%2011.png", download: "raccoon-coloring-11.png", preview: "/assets/previews/raccoon-11.png", width: 700, height: 1050, alt: "Raccoon coloring page 11" }
+
+- id: little-brother
+  title: Little Brother
+  book: little-brother
+  blurb: "Read-along ideas are ready. A coloring page is not in the library yet."
+  tile_title: Little Brother
+  tile_class: tile-sky
+  tile_icon: "★"
+  tile_text: Coloring page coming soon.
+  placeholder_title: Coloring page coming soon
+  placeholder: "No Little Brother printable file has been added yet."
+  read_along_label: Little Brother read-along
+  pages: []
+
+- id: i-love-every-version-of-you
+  title: I Love Every Version of You
+  book: i-love-every-version-of-you
+  blurb: "The read-along is ready. A coloring page is not in the library yet."
+  tile_title: Every Version
+  tile_class: tile-blush
+  tile_icon: "♥"
+  tile_text: Read-along is ready.
+  placeholder_title: Coloring page coming soon
+  placeholder: "No coloring page for I Love Every Version of You has been added yet."
+  read_along_label: Read-along sheet
+  pages: []
+
+- id: reach-one
+  title: "Reach One!"
+  book: reach-one
+  blurb: "A coloring page and a read-along will be added when a description and the files are ready."
+  tile_title: "Reach One!"
+  tile_class: tile-sun
+  tile_icon: "★"
+  tile_text: Activities coming soon.
+  placeholder_title: Activities coming soon
+  placeholder: "Coloring pages, activity sheets, and read-along notes for Reach One! will go here when the files and a book description are ready."
+  pages: []
