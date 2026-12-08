@@ -437,6 +437,8 @@ a:hover { color: var(--berry); }
   display: grid;
   place-items: center;
   aspect-ratio: 4 / 5;
+  color: inherit;
+  text-decoration: none;
 }
 
 .cover-frame:has(.cover-soon) {
@@ -958,6 +960,8 @@ textarea { min-height: 140px; resize: vertical; }
   margin: 0 0 1rem;
 }
 .pack img { width: 140px; border-radius: 12px; }
+.pack .cover-soon { width: 140px; }
+.pack .cover-soon strong { font-size: 1.15rem; }
 .hub-block { margin: 2rem 0; }
 .draw-step, .sheet { break-inside: avoid; background: #fff; border: 3px solid #e7dcc8; border-radius: 20px; padding: 1rem; margin: 0 0 1rem; }
 .draw-step svg, .sheet svg { width: 100%; max-width: 280px; height: auto; }
@@ -965,7 +969,7 @@ textarea { min-height: 140px; resize: vertical; }
 
 @media (max-width: 700px) {
   .hub-hello, .pack { grid-template-columns: 1fr; }
-  .hub-hello img, .pack img { width: 96px; height: auto; }
+  .hub-hello img, .pack img, .pack .cover-soon { width: 96px; height: auto; }
 }
 
 @media print {

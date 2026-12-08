@@ -190,16 +190,32 @@
   activity_placeholder: "The Color Rocco page is on the activities page."
 
 - slug: reach-one
-  visible: false
   title: "Reach One!"
   card: peach
-  badge: "Details coming"
-  badge_class: chip-quiet
-  format: "Children’s book"
-  description: "Reach One! by Michael Schulwitz Jr. Cover, description, and store links will be added when they are available."
-  summary: "A children’s book by Michael Schulwitz Jr. The cover, description, age range, and store links are not on this site yet."
-  # card_blurb: write one sentence when this book is ready to show
-  # cover: add the path after you drop the image in assets/covers/
-  # age: leave off until you know it
-  # editions: add a block with url, isbn, and price only when you have the real ones
-  activity_placeholder: "Coloring pages and a read-along for Reach One! will go here when the files and a book description are ready."
+  format: Coloring book
+  age: "4–9"
+  author: Dads for Christ
+  author_type: Organization
+  description: "Reach One! (Adventures of the Shepherd Hero) is a children’s coloring book for ages 4–9. The author is Dads for Christ. Paperback $7.99, released November 5, 2026."
+  summary: "A coloring book for ages 4–9. Each page is a picture to color, with a Bible verse and a short lesson about loving like the Good Shepherd."
+  card_blurb: "A coloring book for ages 4–9 about loving like the Good Shepherd."
+  about:
+    - "Reach One!: Adventures of the Shepherd Hero is a 28-page paperback coloring book. Kids color a scene, then read a Bible verse and a simple lesson on that page."
+    - "The author listed on the book is Dads for Christ, the nonprofit Michael Schulwitz Jr. founded in 2018 to help families in need."
+  gift: "A coloring book for kids ages 4–9."
+  # cover: Amazon has no cover image for this book yet. Add cover, cover_alt, cover_width, and cover_height after a real image is in assets/covers/.
+  editions:
+    - format: Paperback
+      schema_format: Paperback
+      price: "$7.99"
+      isbn: "979-8183017366"
+      asin: B0HPXSF5QK
+      store: Amazon
+      url: https://www.amazon.com/dp/B0HPXSF5QK
+  simple_activity:
+    title: Color one page
+    steps:
+      - "Open Reach One! and pick one picture."
+      - "Color it."
+      - "Read the verse on that page with a grown-up."
+  activity_placeholder: "A free coloring page from Reach One! has not been added yet."

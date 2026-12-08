@@ -14,6 +14,8 @@
   {% assign og_image = site.url | append: "/assets/og.jpg" %}
 {% endif %}
 {% assign page_url = site.url | append: "/books/" | append: book.slug | append: "/" %}
+{% assign author_name = book.author | default: "Michael Schulwitz Jr." %}
+{% assign author_type = book.author_type | default: "Person" %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -43,7 +45,7 @@
     "@context": "https://schema.org",
     "@type": "Book",
     "name": {{ book.title | jsonify }},
-    "author": {"@type": "Person", "name": "Michael Schulwitz Jr."},
+    "author": {"@type": {{ author_type | jsonify }}, "name": {{ author_name | jsonify }}},
     "url": {{ page_url | jsonify }},
     "description": {{ book.description | jsonify }},
     "inLanguage": "en"
@@ -99,7 +101,7 @@
           <h1>{{ book.title }}</h1>
           <p class="lede">{{ book.summary }}</p>
           <dl class="facts">
-            <dt>Author</dt><dd>Michael Schulwitz Jr.</dd>
+            <dt>Author</dt><dd>{{ author_name }}</dd>
             {% if book.age %}
               <dt>Ages</dt><dd>{{ book.age }}</dd>
             {% endif %}

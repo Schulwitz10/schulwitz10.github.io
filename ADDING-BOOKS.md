@@ -9,7 +9,7 @@ You do not need to know how to code. The words on the site live in two lists. Gi
 
 Only type a link, ISBN, or price that you already have. If you do not have it, leave that line out. The public pages simply skip anything that is not filled in.
 
-A book stays off the site while `visible: false` is in its block and `published: false` is in its file in `_books`. *Reach One!* is set up that way. When you have a real cover and description, delete `visible: false`, open `_books/reach-one.md`, and delete the `published: false` line.
+A book stays off the site while `visible: false` is in its block and `published: false` is in its file in `_books`. When the cover and description are ready, delete `visible: false` and delete the `published: false` line.
 
 ## Add a book
 
