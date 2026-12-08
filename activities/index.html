@@ -34,6 +34,8 @@ permalink: /activities/
           <article class="pack card-{{ book.card }}" id="pack-{{ book.slug }}">
             {% if book.cover %}
               <img src="{{ book.cover }}" width="{{ book.cover_width }}" height="{{ book.cover_height }}" alt="{{ book.cover_alt }}">
+            {% else %}
+              <div class="cover-soon {{ book.placeholder_class }}"><strong>{{ book.title }}</strong></div>
             {% endif %}
             <div>
               <h3><a href="/books/{{ book.slug }}/">{{ book.title }}</a></h3>
