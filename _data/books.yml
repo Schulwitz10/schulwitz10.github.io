@@ -2,63 +2,9 @@
 # To add or change a book, follow ADDING-BOOKS.md.
 # Leave a line off when you do not know it. Do not guess a link, ISBN, or price.
 
-- slug: i-love-every-version-of-you
-  title: I Love Every Version of You
-  featured: true
-  badge: New
-  card: blush
-  format: Rhyming picture book
-  # age: leave this off until you know the age range
-  description: "A rhyming picture book by Michael Schulwitz Jr. A father loves his daughter through every season of her life. Paperback $12.99 and hardcover $22.99."
-  summary: "A love letter from a father to his daughter. From her very first steps to her first day of school, to grown-up talks, her wedding dance, and one day becoming a mother herself, this rhyming picture book walks beside a little girl through every season of her life. Through it all, one thing never changes: Daddy loves every version of her."
-  card_blurb: "A rhyming love letter from a father to his daughter, through every season of her life."
-  about:
-    - "Written for my two daughters, inspired by my oldest."
-  gift: "A welcome gift for a daughter, granddaughter, or a dad-to-be."
-  cover: /assets/covers/i-love-every-version-of-you.jpg
-  cover_alt: "Cover of I Love Every Version of You by Michael Schulwitz Jr.: a father dances with a little girl in a pink dress, while a bride and groom dance under string lights"
-  cover_width: 800
-  cover_height: 800
-  asin: B0HTYH58P6
-  editions:
-    - format: Paperback
-      schema_format: Paperback
-      price: "$12.99"
-      isbn: "979-8-1682-0186-5"
-      store: Amazon
-      url: https://www.amazon.com/dp/B0HTYH58P6
-    - format: Hardcover
-      schema_format: Hardcover
-      price: "$22.99"
-      isbn: "979-8-1682-0195-7"
-      store: Amazon
-      url: https://www.amazon.com/dp/B0HTYH58P6
-  retailer_note: "Paperback and hardcover are both on the Amazon page above."
-  simple_activity:
-    title: Two pictures of you
-    steps:
-      - "Draw you when you were little."
-      - "Draw you now."
-      - "Tell someone one thing that stayed the same."
-  read_together:
-    - "Look at the cover before you start. A father and a little girl are dancing. What do you think this story is about?"
-    - "The book rhymes. Tap when you hear words that sound alike."
-    - "It walks through a whole life: first steps, the first day of school, grown-up talks, and a wedding dance. Which moment felt the most loving?"
-    - "Who loves you through every version of you?"
-  read_along:
-    intro: "A rhyming picture book about a father who loves his daughter through every season of her life."
-    before:
-      - "Look at the cover. Who is dancing, and how can you tell they are happy?"
-    during:
-      - "Tap when a rhyme lands. On a second reading, pause and let kids guess the rhyme."
-      - "Notice the seasons of a life as you go: first steps, school, grown-up talks, a wedding dance."
-    after:
-      - "What never changes in the story?"
-      - "Who loves you in every version of you? Draw one picture of a little you and one picture of you now."
-  activity_placeholder: "A coloring page for this book has not been added yet. The read-along sheet is ready to print."
-
 - slug: little-brother
   title: Little Brother
+  featured: true
   card: sky
   format: Picture book
   description: "Little Brother by Michael Schulwitz Jr. is a funny read-aloud picture book. ISBN 9798183014723. Buy it on Amazon."
